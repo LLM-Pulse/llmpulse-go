@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **TrackingFrequency** | Pointer to **string** | How often prompts run (weekly, daily, monthly, ...) | [optional] 
 **Role** | Pointer to **string** | Whether the key belongs to the account owner or a team member | [optional] 
 **ApiKeyProjectIds** | Pointer to **[]int32** | The projects the calling API key is limited to; null for a key that sees the whole account, and for OAuth | [optional] 
+**ApiKeyExpiresAt** | Pointer to **NullableTime** | When the calling API key stops working; null for a key that never expires, and for OAuth | [optional] 
 **Subscription** | Pointer to [**GetAccount200ResponseSubscription**](GetAccount200ResponseSubscription.md) |  | [optional] 
 **Limits** | Pointer to [**GetAccount200ResponseLimits**](GetAccount200ResponseLimits.md) |  | [optional] 
 **RateLimits** | Pointer to [**GetAccount200ResponseRateLimits**](GetAccount200ResponseRateLimits.md) |  | [optional] 
@@ -168,6 +169,41 @@ HasApiKeyProjectIds returns a boolean if a field has been set.
 `func (o *GetAccount200Response) UnsetApiKeyProjectIds()`
 
 UnsetApiKeyProjectIds ensures that no value is present for ApiKeyProjectIds, not even an explicit nil
+### GetApiKeyExpiresAt
+
+`func (o *GetAccount200Response) GetApiKeyExpiresAt() time.Time`
+
+GetApiKeyExpiresAt returns the ApiKeyExpiresAt field if non-nil, zero value otherwise.
+
+### GetApiKeyExpiresAtOk
+
+`func (o *GetAccount200Response) GetApiKeyExpiresAtOk() (*time.Time, bool)`
+
+GetApiKeyExpiresAtOk returns a tuple with the ApiKeyExpiresAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApiKeyExpiresAt
+
+`func (o *GetAccount200Response) SetApiKeyExpiresAt(v time.Time)`
+
+SetApiKeyExpiresAt sets ApiKeyExpiresAt field to given value.
+
+### HasApiKeyExpiresAt
+
+`func (o *GetAccount200Response) HasApiKeyExpiresAt() bool`
+
+HasApiKeyExpiresAt returns a boolean if a field has been set.
+
+### SetApiKeyExpiresAtNil
+
+`func (o *GetAccount200Response) SetApiKeyExpiresAtNil(b bool)`
+
+ SetApiKeyExpiresAtNil sets the value for ApiKeyExpiresAt to be an explicit nil
+
+### UnsetApiKeyExpiresAt
+`func (o *GetAccount200Response) UnsetApiKeyExpiresAt()`
+
+UnsetApiKeyExpiresAt ensures that no value is present for ApiKeyExpiresAt, not even an explicit nil
 ### GetSubscription
 
 `func (o *GetAccount200Response) GetSubscription() GetAccount200ResponseSubscription`

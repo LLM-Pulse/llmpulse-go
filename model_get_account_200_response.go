@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.108.0
+API version: 1.109.0
 Contact: info@llmpulse.ai
 */
 
@@ -13,6 +13,7 @@ package llmpulse
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the GetAccount200Response type satisfies the MappedNullable interface at compile time
@@ -30,6 +31,8 @@ type GetAccount200Response struct {
 	Role *string `json:"role,omitempty"`
 	// The projects the calling API key is limited to; null for a key that sees the whole account, and for OAuth
 	ApiKeyProjectIds []int32 `json:"api_key_project_ids,omitempty"`
+	// When the calling API key stops working; null for a key that never expires, and for OAuth
+	ApiKeyExpiresAt NullableTime `json:"api_key_expires_at,omitempty"`
 	Subscription *GetAccount200ResponseSubscription `json:"subscription,omitempty"`
 	Limits *GetAccount200ResponseLimits `json:"limits,omitempty"`
 	RateLimits *GetAccount200ResponseRateLimits `json:"rate_limits,omitempty"`
@@ -214,6 +217,48 @@ func (o *GetAccount200Response) SetApiKeyProjectIds(v []int32) {
 	o.ApiKeyProjectIds = v
 }
 
+// GetApiKeyExpiresAt returns the ApiKeyExpiresAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAccount200Response) GetApiKeyExpiresAt() time.Time {
+	if o == nil || IsNil(o.ApiKeyExpiresAt.Get()) {
+		var ret time.Time
+		return ret
+	}
+	return *o.ApiKeyExpiresAt.Get()
+}
+
+// GetApiKeyExpiresAtOk returns a tuple with the ApiKeyExpiresAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAccount200Response) GetApiKeyExpiresAtOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ApiKeyExpiresAt.Get(), o.ApiKeyExpiresAt.IsSet()
+}
+
+// HasApiKeyExpiresAt returns a boolean if a field has been set.
+func (o *GetAccount200Response) HasApiKeyExpiresAt() bool {
+	if o != nil && o.ApiKeyExpiresAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetApiKeyExpiresAt gets a reference to the given NullableTime and assigns it to the ApiKeyExpiresAt field.
+func (o *GetAccount200Response) SetApiKeyExpiresAt(v time.Time) {
+	o.ApiKeyExpiresAt.Set(&v)
+}
+// SetApiKeyExpiresAtNil sets the value for ApiKeyExpiresAt to be an explicit nil
+func (o *GetAccount200Response) SetApiKeyExpiresAtNil() {
+	o.ApiKeyExpiresAt.Set(nil)
+}
+
+// UnsetApiKeyExpiresAt ensures that no value is present for ApiKeyExpiresAt, not even an explicit nil
+func (o *GetAccount200Response) UnsetApiKeyExpiresAt() {
+	o.ApiKeyExpiresAt.Unset()
+}
+
 // GetSubscription returns the Subscription field value if set, zero value otherwise.
 func (o *GetAccount200Response) GetSubscription() GetAccount200ResponseSubscription {
 	if o == nil || IsNil(o.Subscription) {
@@ -366,6 +411,9 @@ func (o GetAccount200Response) ToMap() (map[string]interface{}, error) {
 	}
 	if o.ApiKeyProjectIds != nil {
 		toSerialize["api_key_project_ids"] = o.ApiKeyProjectIds
+	}
+	if o.ApiKeyExpiresAt.IsSet() {
+		toSerialize["api_key_expires_at"] = o.ApiKeyExpiresAt.Get()
 	}
 	if !IsNil(o.Subscription) {
 		toSerialize["subscription"] = o.Subscription

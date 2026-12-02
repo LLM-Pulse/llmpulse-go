@@ -12,7 +12,8 @@ Name | Type | Description | Notes
 **ProjectIds** | **[]int32** | The projects the key is limited to; empty for an account-wide key. | 
 **CreatedAt** | **time.Time** |  | 
 **LastUsedAt** | **NullableTime** | Updated at most once a minute. | 
-**RevokedAt** | **NullableTime** |  | 
+**RevokedAt** | **NullableTime** | When the key was revoked; null for a key that was never revoked, including one that only expired. | 
+**ExpiresAt** | Pointer to **NullableTime** | When the key stops working, set when it is created; null for a key that never expires. A key past this time answers ERR_REVOKED_API_KEY, as a revoked key does. | [optional] 
 **Token** | **string** | The secret to send as Bearer token. Shown only in this response. | 
 **RequestId** | Pointer to **string** |  | [optional] 
 
@@ -235,6 +236,41 @@ SetRevokedAt sets RevokedAt field to given value.
 `func (o *CreateApiKey201Response) UnsetRevokedAt()`
 
 UnsetRevokedAt ensures that no value is present for RevokedAt, not even an explicit nil
+### GetExpiresAt
+
+`func (o *CreateApiKey201Response) GetExpiresAt() time.Time`
+
+GetExpiresAt returns the ExpiresAt field if non-nil, zero value otherwise.
+
+### GetExpiresAtOk
+
+`func (o *CreateApiKey201Response) GetExpiresAtOk() (*time.Time, bool)`
+
+GetExpiresAtOk returns a tuple with the ExpiresAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExpiresAt
+
+`func (o *CreateApiKey201Response) SetExpiresAt(v time.Time)`
+
+SetExpiresAt sets ExpiresAt field to given value.
+
+### HasExpiresAt
+
+`func (o *CreateApiKey201Response) HasExpiresAt() bool`
+
+HasExpiresAt returns a boolean if a field has been set.
+
+### SetExpiresAtNil
+
+`func (o *CreateApiKey201Response) SetExpiresAtNil(b bool)`
+
+ SetExpiresAtNil sets the value for ExpiresAt to be an explicit nil
+
+### UnsetExpiresAt
+`func (o *CreateApiKey201Response) UnsetExpiresAt()`
+
+UnsetExpiresAt ensures that no value is present for ExpiresAt, not even an explicit nil
 ### GetToken
 
 `func (o *CreateApiKey201Response) GetToken() string`

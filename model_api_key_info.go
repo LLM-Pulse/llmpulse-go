@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.108.0
+API version: 1.109.0
 Contact: info@llmpulse.ai
 */
 
@@ -35,7 +35,10 @@ type ApiKeyInfo struct {
 	CreatedAt time.Time `json:"created_at"`
 	// Updated at most once a minute.
 	LastUsedAt NullableTime `json:"last_used_at"`
+	// When the key was revoked; null for a key that was never revoked, including one that only expired.
 	RevokedAt NullableTime `json:"revoked_at"`
+	// When the key stops working, set when it is created; null for a key that never expires. A key past this time answers ERR_REVOKED_API_KEY, as a revoked key does.
+	ExpiresAt NullableTime `json:"expires_at,omitempty"`
 }
 
 type _ApiKeyInfo ApiKeyInfo
@@ -286,6 +289,48 @@ func (o *ApiKeyInfo) SetRevokedAt(v time.Time) {
 	o.RevokedAt.Set(&v)
 }
 
+// GetExpiresAt returns the ExpiresAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApiKeyInfo) GetExpiresAt() time.Time {
+	if o == nil || IsNil(o.ExpiresAt.Get()) {
+		var ret time.Time
+		return ret
+	}
+	return *o.ExpiresAt.Get()
+}
+
+// GetExpiresAtOk returns a tuple with the ExpiresAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApiKeyInfo) GetExpiresAtOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExpiresAt.Get(), o.ExpiresAt.IsSet()
+}
+
+// HasExpiresAt returns a boolean if a field has been set.
+func (o *ApiKeyInfo) HasExpiresAt() bool {
+	if o != nil && o.ExpiresAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExpiresAt gets a reference to the given NullableTime and assigns it to the ExpiresAt field.
+func (o *ApiKeyInfo) SetExpiresAt(v time.Time) {
+	o.ExpiresAt.Set(&v)
+}
+// SetExpiresAtNil sets the value for ExpiresAt to be an explicit nil
+func (o *ApiKeyInfo) SetExpiresAtNil() {
+	o.ExpiresAt.Set(nil)
+}
+
+// UnsetExpiresAt ensures that no value is present for ExpiresAt, not even an explicit nil
+func (o *ApiKeyInfo) UnsetExpiresAt() {
+	o.ExpiresAt.Unset()
+}
+
 func (o ApiKeyInfo) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -305,6 +350,9 @@ func (o ApiKeyInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize["created_at"] = o.CreatedAt
 	toSerialize["last_used_at"] = o.LastUsedAt.Get()
 	toSerialize["revoked_at"] = o.RevokedAt.Get()
+	if o.ExpiresAt.IsSet() {
+		toSerialize["expires_at"] = o.ExpiresAt.Get()
+	}
 	return toSerialize, nil
 }
 
