@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.109.0
+API version: 1.109.1
 Contact: info@llmpulse.ai
 */
 

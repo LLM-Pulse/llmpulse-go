@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.109.0
+API version: 1.109.1
 Contact: info@llmpulse.ai
 */
 
@@ -29,7 +29,7 @@ type ProjectDeleteResponse struct {
 	Name string `json:"name"`
 	// The deleted project's website
 	Url NullableString `json:"url"`
-	// What happens next; the deletion cannot be undone
+	// What happens next; the project can be restored in the app for 14 days, then it is deleted for good
 	Note string `json:"note"`
 	RequestId string `json:"request_id"`
 }
