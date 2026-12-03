@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**FactSheetId** | Pointer to **NullableInt32** |  | [optional] 
 **Status** | Pointer to **string** |  | [optional] 
 **Model** | Pointer to **NullableString** |  | [optional] 
 **Fixed** | Pointer to **NullableBool** |  | [optional] 
@@ -27,6 +28,41 @@ NewFactCheckFindingsResponseFiltersWithDefaults instantiates a new FactCheckFind
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetFactSheetId
+
+`func (o *FactCheckFindingsResponseFilters) GetFactSheetId() int32`
+
+GetFactSheetId returns the FactSheetId field if non-nil, zero value otherwise.
+
+### GetFactSheetIdOk
+
+`func (o *FactCheckFindingsResponseFilters) GetFactSheetIdOk() (*int32, bool)`
+
+GetFactSheetIdOk returns a tuple with the FactSheetId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFactSheetId
+
+`func (o *FactCheckFindingsResponseFilters) SetFactSheetId(v int32)`
+
+SetFactSheetId sets FactSheetId field to given value.
+
+### HasFactSheetId
+
+`func (o *FactCheckFindingsResponseFilters) HasFactSheetId() bool`
+
+HasFactSheetId returns a boolean if a field has been set.
+
+### SetFactSheetIdNil
+
+`func (o *FactCheckFindingsResponseFilters) SetFactSheetIdNil(b bool)`
+
+ SetFactSheetIdNil sets the value for FactSheetId to be an explicit nil
+
+### UnsetFactSheetId
+`func (o *FactCheckFindingsResponseFilters) UnsetFactSheetId()`
+
+UnsetFactSheetId ensures that no value is present for FactSheetId, not even an explicit nil
 ### GetStatus
 
 `func (o *FactCheckFindingsResponseFilters) GetStatus() string`

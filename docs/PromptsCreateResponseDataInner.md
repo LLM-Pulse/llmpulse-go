@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **int32** |  | [optional] 
 **RawInput** | Pointer to **string** |  | [optional] 
+**LocationId** | Pointer to **NullableInt32** |  | [optional] 
 **Status** | Pointer to **string** |  | [optional] 
 
 ## Methods
@@ -77,6 +78,41 @@ SetRawInput sets RawInput field to given value.
 
 HasRawInput returns a boolean if a field has been set.
 
+### GetLocationId
+
+`func (o *PromptsCreateResponseDataInner) GetLocationId() int32`
+
+GetLocationId returns the LocationId field if non-nil, zero value otherwise.
+
+### GetLocationIdOk
+
+`func (o *PromptsCreateResponseDataInner) GetLocationIdOk() (*int32, bool)`
+
+GetLocationIdOk returns a tuple with the LocationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocationId
+
+`func (o *PromptsCreateResponseDataInner) SetLocationId(v int32)`
+
+SetLocationId sets LocationId field to given value.
+
+### HasLocationId
+
+`func (o *PromptsCreateResponseDataInner) HasLocationId() bool`
+
+HasLocationId returns a boolean if a field has been set.
+
+### SetLocationIdNil
+
+`func (o *PromptsCreateResponseDataInner) SetLocationIdNil(b bool)`
+
+ SetLocationIdNil sets the value for LocationId to be an explicit nil
+
+### UnsetLocationId
+`func (o *PromptsCreateResponseDataInner) UnsetLocationId()`
+
+UnsetLocationId ensures that no value is present for LocationId, not even an explicit nil
 ### GetStatus
 
 `func (o *PromptsCreateResponseDataInner) GetStatus() string`

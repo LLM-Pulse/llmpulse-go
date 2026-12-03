@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -20,6 +20,7 @@ var _ MappedNullable = &FactCheckFindingsResponseFilters{}
 
 // FactCheckFindingsResponseFilters struct for FactCheckFindingsResponseFilters
 type FactCheckFindingsResponseFilters struct {
+	FactSheetId NullableInt32 `json:"fact_sheet_id,omitempty"`
 	Status *string `json:"status,omitempty"`
 	Model NullableString `json:"model,omitempty"`
 	Fixed NullableBool `json:"fixed,omitempty"`
@@ -40,6 +41,48 @@ func NewFactCheckFindingsResponseFilters() *FactCheckFindingsResponseFilters {
 func NewFactCheckFindingsResponseFiltersWithDefaults() *FactCheckFindingsResponseFilters {
 	this := FactCheckFindingsResponseFilters{}
 	return &this
+}
+
+// GetFactSheetId returns the FactSheetId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FactCheckFindingsResponseFilters) GetFactSheetId() int32 {
+	if o == nil || IsNil(o.FactSheetId.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.FactSheetId.Get()
+}
+
+// GetFactSheetIdOk returns a tuple with the FactSheetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FactCheckFindingsResponseFilters) GetFactSheetIdOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FactSheetId.Get(), o.FactSheetId.IsSet()
+}
+
+// HasFactSheetId returns a boolean if a field has been set.
+func (o *FactCheckFindingsResponseFilters) HasFactSheetId() bool {
+	if o != nil && o.FactSheetId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFactSheetId gets a reference to the given NullableInt32 and assigns it to the FactSheetId field.
+func (o *FactCheckFindingsResponseFilters) SetFactSheetId(v int32) {
+	o.FactSheetId.Set(&v)
+}
+// SetFactSheetIdNil sets the value for FactSheetId to be an explicit nil
+func (o *FactCheckFindingsResponseFilters) SetFactSheetIdNil() {
+	o.FactSheetId.Set(nil)
+}
+
+// UnsetFactSheetId ensures that no value is present for FactSheetId, not even an explicit nil
+func (o *FactCheckFindingsResponseFilters) UnsetFactSheetId() {
+	o.FactSheetId.Unset()
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
@@ -168,6 +211,9 @@ func (o FactCheckFindingsResponseFilters) MarshalJSON() ([]byte, error) {
 
 func (o FactCheckFindingsResponseFilters) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.FactSheetId.IsSet() {
+		toSerialize["fact_sheet_id"] = o.FactSheetId.Get()
+	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}

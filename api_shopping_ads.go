@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -38,6 +38,7 @@ type ApiListAdsRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	prompt *int32
 	promptType *string
@@ -109,6 +110,12 @@ func (r ApiListAdsRequest) CollectionId(collectionId string) ApiListAdsRequest {
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListAdsRequest) CountryCode(countryCode string) ApiListAdsRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListAdsRequest) LocationId(locationId string) ApiListAdsRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -246,6 +253,9 @@ func (a *ShoppingAdsAPIService) ListAdsExecute(r ApiListAdsRequest) (*AdsRespons
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
 	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
+	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
 	}
@@ -347,6 +357,7 @@ type ApiListLocalBusinessesRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	prompt *int32
 	promptType *string
@@ -411,6 +422,12 @@ func (r ApiListLocalBusinessesRequest) CollectionId(collectionId string) ApiList
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListLocalBusinessesRequest) CountryCode(countryCode string) ApiListLocalBusinessesRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListLocalBusinessesRequest) LocationId(locationId string) ApiListLocalBusinessesRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -549,6 +566,9 @@ func (a *ShoppingAdsAPIService) ListLocalBusinessesExecute(r ApiListLocalBusines
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
 	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
+	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
 	}
@@ -651,6 +671,7 @@ type ApiListShoppingRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	prompt *int32
 	promptType *string
@@ -721,6 +742,12 @@ func (r ApiListShoppingRequest) CollectionId(collectionId string) ApiListShoppin
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListShoppingRequest) CountryCode(countryCode string) ApiListShoppingRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListShoppingRequest) LocationId(locationId string) ApiListShoppingRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -861,6 +888,9 @@ func (a *ShoppingAdsAPIService) ListShoppingExecute(r ApiListShoppingRequest) (*
 	}
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
+	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
 	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")

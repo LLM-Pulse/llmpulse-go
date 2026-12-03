@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -32,6 +32,8 @@ type MetricsFiltersEcho struct {
 	Domains []string `json:"domains,omitempty"`
 	// Comma-separated country codes
 	CountryCode NullableString `json:"country_code,omitempty"`
+	// The location_id parameter as sent (one id, none, or a comma-separated list)
+	LocationId NullableString `json:"location_id,omitempty"`
 	// Comma-separated language codes
 	LanguageCode NullableString `json:"language_code,omitempty"`
 	// The prompt id filter
@@ -317,6 +319,48 @@ func (o *MetricsFiltersEcho) SetCountryCodeNil() {
 // UnsetCountryCode ensures that no value is present for CountryCode, not even an explicit nil
 func (o *MetricsFiltersEcho) UnsetCountryCode() {
 	o.CountryCode.Unset()
+}
+
+// GetLocationId returns the LocationId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MetricsFiltersEcho) GetLocationId() string {
+	if o == nil || IsNil(o.LocationId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LocationId.Get()
+}
+
+// GetLocationIdOk returns a tuple with the LocationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MetricsFiltersEcho) GetLocationIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LocationId.Get(), o.LocationId.IsSet()
+}
+
+// HasLocationId returns a boolean if a field has been set.
+func (o *MetricsFiltersEcho) HasLocationId() bool {
+	if o != nil && o.LocationId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationId gets a reference to the given NullableString and assigns it to the LocationId field.
+func (o *MetricsFiltersEcho) SetLocationId(v string) {
+	o.LocationId.Set(&v)
+}
+// SetLocationIdNil sets the value for LocationId to be an explicit nil
+func (o *MetricsFiltersEcho) SetLocationIdNil() {
+	o.LocationId.Set(nil)
+}
+
+// UnsetLocationId ensures that no value is present for LocationId, not even an explicit nil
+func (o *MetricsFiltersEcho) UnsetLocationId() {
+	o.LocationId.Unset()
 }
 
 // GetLanguageCode returns the LanguageCode field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -613,6 +657,9 @@ func (o MetricsFiltersEcho) ToMap() (map[string]interface{}, error) {
 	}
 	if o.CountryCode.IsSet() {
 		toSerialize["country_code"] = o.CountryCode.Get()
+	}
+	if o.LocationId.IsSet() {
+		toSerialize["location_id"] = o.LocationId.Get()
 	}
 	if o.LanguageCode.IsSet() {
 		toSerialize["language_code"] = o.LanguageCode.Get()

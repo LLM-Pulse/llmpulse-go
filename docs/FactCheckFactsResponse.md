@@ -6,9 +6,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ProjectId** | **int32** |  | 
 **Enabled** | **bool** | Fact Check is on for the project. When false data is empty. | 
+**FactSheet** | Pointer to [**NullableFactCheckSheetRef**](FactCheckSheetRef.md) |  | [optional] 
 **Filters** | Pointer to [**FactCheckFactsResponseFilters**](FactCheckFactsResponseFilters.md) |  | [optional] 
 **MaxFacts** | Pointer to **int32** | The most facts that can be active at once | [optional] 
-**FactsStatus** | Pointer to **NullableString** | idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off | [optional] 
+**FactsStatus** | Pointer to **NullableString** | idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off and for a fact sheet | [optional] 
 **FactsRefreshedAt** | Pointer to **NullableTime** |  | [optional] 
 **Total** | **int32** |  | 
 **Data** | [**[]FactCheckFact**](FactCheckFact.md) |  | 
@@ -73,6 +74,41 @@ and a boolean to check if the value has been set.
 SetEnabled sets Enabled field to given value.
 
 
+### GetFactSheet
+
+`func (o *FactCheckFactsResponse) GetFactSheet() FactCheckSheetRef`
+
+GetFactSheet returns the FactSheet field if non-nil, zero value otherwise.
+
+### GetFactSheetOk
+
+`func (o *FactCheckFactsResponse) GetFactSheetOk() (*FactCheckSheetRef, bool)`
+
+GetFactSheetOk returns a tuple with the FactSheet field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFactSheet
+
+`func (o *FactCheckFactsResponse) SetFactSheet(v FactCheckSheetRef)`
+
+SetFactSheet sets FactSheet field to given value.
+
+### HasFactSheet
+
+`func (o *FactCheckFactsResponse) HasFactSheet() bool`
+
+HasFactSheet returns a boolean if a field has been set.
+
+### SetFactSheetNil
+
+`func (o *FactCheckFactsResponse) SetFactSheetNil(b bool)`
+
+ SetFactSheetNil sets the value for FactSheet to be an explicit nil
+
+### UnsetFactSheet
+`func (o *FactCheckFactsResponse) UnsetFactSheet()`
+
+UnsetFactSheet ensures that no value is present for FactSheet, not even an explicit nil
 ### GetFilters
 
 `func (o *FactCheckFactsResponse) GetFilters() FactCheckFactsResponseFilters`

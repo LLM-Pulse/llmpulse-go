@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Prompt** | **string** | The prompt text, up to 2,000 bytes of UTF-8 text (about 2,000 characters in English, fewer with accented letters or non-Latin scripts). A longer new prompt skips the row, which comes back in row_errors; a row matching a prompt the project already tracks counts as a duplicate | 
 **CountryCode** | Pointer to **string** | ISO 3166-1 alpha-2 code or country name (default the project country) | [optional] 
 **LanguageCode** | Pointer to **string** | ISO language code or language name (default the project language) | [optional] 
+**LocationId** | Pointer to **int32** | Optional saved tracking location ID in this project (must match the row&#39;s country_code). Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE. | [optional] 
 **Tags** | Pointer to **[]string** | Tag names for this prompt, created when missing | [optional] 
 
 ## Methods
@@ -97,6 +98,31 @@ SetLanguageCode sets LanguageCode field to given value.
 `func (o *PromptsImportRequestRowsInner) HasLanguageCode() bool`
 
 HasLanguageCode returns a boolean if a field has been set.
+
+### GetLocationId
+
+`func (o *PromptsImportRequestRowsInner) GetLocationId() int32`
+
+GetLocationId returns the LocationId field if non-nil, zero value otherwise.
+
+### GetLocationIdOk
+
+`func (o *PromptsImportRequestRowsInner) GetLocationIdOk() (*int32, bool)`
+
+GetLocationIdOk returns a tuple with the LocationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocationId
+
+`func (o *PromptsImportRequestRowsInner) SetLocationId(v int32)`
+
+SetLocationId sets LocationId field to given value.
+
+### HasLocationId
+
+`func (o *PromptsImportRequestRowsInner) HasLocationId() bool`
+
+HasLocationId returns a boolean if a field has been set.
 
 ### GetTags
 

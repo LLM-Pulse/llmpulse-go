@@ -11,11 +11,15 @@ Name | Type | Description | Notes
 **Tags** | [**[]TagRef**](TagRef.md) |  | 
 **CountryCode** | **NullableString** |  | 
 **LanguageCode** | **NullableString** |  | 
+**Location** | Pointer to [**NullableTrackingLocation**](TrackingLocation.md) |  | [optional] 
+**LocationId** | Pointer to **NullableInt32** | Saved tracking location ID, or null for country-level prompts | [optional] 
+**LocationLabel** | Pointer to **NullableString** | Saved tracking location label, or null for country-level prompts | [optional] 
+**LocationKind** | Pointer to **NullableString** | Saved tracking location kind (city, neighborhood or point), or null for country-level prompts | [optional] 
 **PromptType** | **NullableString** | Search intent: informational, navigational, commercial or transactional. Null until the prompt is classified | 
 **BrandKind** | **NullableString** | Brand focus: brand, brand_other or non_brand. Null until the prompt is classified | 
 **LastExecutedAt** | **NullableTime** | Null until the prompt has run | 
-**Tracked** | **bool** | Whether scheduled runs include this prompt. False when its project is paused or beyond the plan&#39;s project limit, or when the prompt is beyond the plan&#39;s prompt limit (the oldest prompts up to the limit run) | 
-**UntrackedReason** | **NullableString** | Why tracked is false: pitch_project, paused, project_limit or prompt_limit. Null when tracked | 
+**Tracked** | **bool** | Whether scheduled runs include this prompt. False when its project is paused or beyond the plan&#39;s project limit, when the prompt is beyond the plan&#39;s prompt limit (the oldest prompts up to the limit run), or while a located prompt is waiting for location tracking rollout | 
+**UntrackedReason** | **NullableString** | Why tracked is false: pitch_project, paused, project_limit, prompt_limit or location_pending. Null when tracked | 
 **AppUrl** | **string** | Opens this prompt in the app. The link names its project, so it opens there for any user with access to that project | 
 
 ## Methods
@@ -207,6 +211,146 @@ SetLanguageCode sets LanguageCode field to given value.
 `func (o *PromptRecord) UnsetLanguageCode()`
 
 UnsetLanguageCode ensures that no value is present for LanguageCode, not even an explicit nil
+### GetLocation
+
+`func (o *PromptRecord) GetLocation() TrackingLocation`
+
+GetLocation returns the Location field if non-nil, zero value otherwise.
+
+### GetLocationOk
+
+`func (o *PromptRecord) GetLocationOk() (*TrackingLocation, bool)`
+
+GetLocationOk returns a tuple with the Location field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocation
+
+`func (o *PromptRecord) SetLocation(v TrackingLocation)`
+
+SetLocation sets Location field to given value.
+
+### HasLocation
+
+`func (o *PromptRecord) HasLocation() bool`
+
+HasLocation returns a boolean if a field has been set.
+
+### SetLocationNil
+
+`func (o *PromptRecord) SetLocationNil(b bool)`
+
+ SetLocationNil sets the value for Location to be an explicit nil
+
+### UnsetLocation
+`func (o *PromptRecord) UnsetLocation()`
+
+UnsetLocation ensures that no value is present for Location, not even an explicit nil
+### GetLocationId
+
+`func (o *PromptRecord) GetLocationId() int32`
+
+GetLocationId returns the LocationId field if non-nil, zero value otherwise.
+
+### GetLocationIdOk
+
+`func (o *PromptRecord) GetLocationIdOk() (*int32, bool)`
+
+GetLocationIdOk returns a tuple with the LocationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocationId
+
+`func (o *PromptRecord) SetLocationId(v int32)`
+
+SetLocationId sets LocationId field to given value.
+
+### HasLocationId
+
+`func (o *PromptRecord) HasLocationId() bool`
+
+HasLocationId returns a boolean if a field has been set.
+
+### SetLocationIdNil
+
+`func (o *PromptRecord) SetLocationIdNil(b bool)`
+
+ SetLocationIdNil sets the value for LocationId to be an explicit nil
+
+### UnsetLocationId
+`func (o *PromptRecord) UnsetLocationId()`
+
+UnsetLocationId ensures that no value is present for LocationId, not even an explicit nil
+### GetLocationLabel
+
+`func (o *PromptRecord) GetLocationLabel() string`
+
+GetLocationLabel returns the LocationLabel field if non-nil, zero value otherwise.
+
+### GetLocationLabelOk
+
+`func (o *PromptRecord) GetLocationLabelOk() (*string, bool)`
+
+GetLocationLabelOk returns a tuple with the LocationLabel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocationLabel
+
+`func (o *PromptRecord) SetLocationLabel(v string)`
+
+SetLocationLabel sets LocationLabel field to given value.
+
+### HasLocationLabel
+
+`func (o *PromptRecord) HasLocationLabel() bool`
+
+HasLocationLabel returns a boolean if a field has been set.
+
+### SetLocationLabelNil
+
+`func (o *PromptRecord) SetLocationLabelNil(b bool)`
+
+ SetLocationLabelNil sets the value for LocationLabel to be an explicit nil
+
+### UnsetLocationLabel
+`func (o *PromptRecord) UnsetLocationLabel()`
+
+UnsetLocationLabel ensures that no value is present for LocationLabel, not even an explicit nil
+### GetLocationKind
+
+`func (o *PromptRecord) GetLocationKind() string`
+
+GetLocationKind returns the LocationKind field if non-nil, zero value otherwise.
+
+### GetLocationKindOk
+
+`func (o *PromptRecord) GetLocationKindOk() (*string, bool)`
+
+GetLocationKindOk returns a tuple with the LocationKind field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocationKind
+
+`func (o *PromptRecord) SetLocationKind(v string)`
+
+SetLocationKind sets LocationKind field to given value.
+
+### HasLocationKind
+
+`func (o *PromptRecord) HasLocationKind() bool`
+
+HasLocationKind returns a boolean if a field has been set.
+
+### SetLocationKindNil
+
+`func (o *PromptRecord) SetLocationKindNil(b bool)`
+
+ SetLocationKindNil sets the value for LocationKind to be an explicit nil
+
+### UnsetLocationKind
+`func (o *PromptRecord) UnsetLocationKind()`
+
+UnsetLocationKind ensures that no value is present for LocationKind, not even an explicit nil
 ### GetPromptType
 
 `func (o *PromptRecord) GetPromptType() string`

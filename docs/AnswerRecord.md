@@ -7,6 +7,9 @@ Name | Type | Description | Notes
 **Id** | **int32** |  | 
 **PromptId** | **int32** |  | 
 **PromptText** | **string** |  | 
+**LocationId** | Pointer to **NullableInt32** | Saved tracking location ID of this answer&#39;s prompt, or null for country-level prompts | [optional] 
+**LocationLabel** | Pointer to **NullableString** | Saved tracking location label of this answer&#39;s prompt, or null for country-level prompts | [optional] 
+**LocationKind** | Pointer to **NullableString** | Saved tracking location kind (city, neighborhood or point), or null for country-level prompts | [optional] 
 **Model** | **string** |  | 
 **ExecutedAt** | **NullableTime** |  | 
 **DurationMs** | **NullableFloat32** | Milliseconds our pipeline spent processing the collected answer, rounded to one decimal place | 
@@ -99,6 +102,111 @@ and a boolean to check if the value has been set.
 SetPromptText sets PromptText field to given value.
 
 
+### GetLocationId
+
+`func (o *AnswerRecord) GetLocationId() int32`
+
+GetLocationId returns the LocationId field if non-nil, zero value otherwise.
+
+### GetLocationIdOk
+
+`func (o *AnswerRecord) GetLocationIdOk() (*int32, bool)`
+
+GetLocationIdOk returns a tuple with the LocationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocationId
+
+`func (o *AnswerRecord) SetLocationId(v int32)`
+
+SetLocationId sets LocationId field to given value.
+
+### HasLocationId
+
+`func (o *AnswerRecord) HasLocationId() bool`
+
+HasLocationId returns a boolean if a field has been set.
+
+### SetLocationIdNil
+
+`func (o *AnswerRecord) SetLocationIdNil(b bool)`
+
+ SetLocationIdNil sets the value for LocationId to be an explicit nil
+
+### UnsetLocationId
+`func (o *AnswerRecord) UnsetLocationId()`
+
+UnsetLocationId ensures that no value is present for LocationId, not even an explicit nil
+### GetLocationLabel
+
+`func (o *AnswerRecord) GetLocationLabel() string`
+
+GetLocationLabel returns the LocationLabel field if non-nil, zero value otherwise.
+
+### GetLocationLabelOk
+
+`func (o *AnswerRecord) GetLocationLabelOk() (*string, bool)`
+
+GetLocationLabelOk returns a tuple with the LocationLabel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocationLabel
+
+`func (o *AnswerRecord) SetLocationLabel(v string)`
+
+SetLocationLabel sets LocationLabel field to given value.
+
+### HasLocationLabel
+
+`func (o *AnswerRecord) HasLocationLabel() bool`
+
+HasLocationLabel returns a boolean if a field has been set.
+
+### SetLocationLabelNil
+
+`func (o *AnswerRecord) SetLocationLabelNil(b bool)`
+
+ SetLocationLabelNil sets the value for LocationLabel to be an explicit nil
+
+### UnsetLocationLabel
+`func (o *AnswerRecord) UnsetLocationLabel()`
+
+UnsetLocationLabel ensures that no value is present for LocationLabel, not even an explicit nil
+### GetLocationKind
+
+`func (o *AnswerRecord) GetLocationKind() string`
+
+GetLocationKind returns the LocationKind field if non-nil, zero value otherwise.
+
+### GetLocationKindOk
+
+`func (o *AnswerRecord) GetLocationKindOk() (*string, bool)`
+
+GetLocationKindOk returns a tuple with the LocationKind field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocationKind
+
+`func (o *AnswerRecord) SetLocationKind(v string)`
+
+SetLocationKind sets LocationKind field to given value.
+
+### HasLocationKind
+
+`func (o *AnswerRecord) HasLocationKind() bool`
+
+HasLocationKind returns a boolean if a field has been set.
+
+### SetLocationKindNil
+
+`func (o *AnswerRecord) SetLocationKindNil(b bool)`
+
+ SetLocationKindNil sets the value for LocationKind to be an explicit nil
+
+### UnsetLocationKind
+`func (o *AnswerRecord) UnsetLocationKind()`
+
+UnsetLocationKind ensures that no value is present for LocationKind, not even an explicit nil
 ### GetModel
 
 `func (o *AnswerRecord) GetModel() string`

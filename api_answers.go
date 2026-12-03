@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -169,6 +169,7 @@ type ApiListAnswersRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	prompt *int32
 	promptType *string
@@ -205,6 +206,12 @@ func (r ApiListAnswersRequest) CollectionId(collectionId string) ApiListAnswersR
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListAnswersRequest) CountryCode(countryCode string) ApiListAnswersRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListAnswersRequest) LocationId(locationId string) ApiListAnswersRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -336,6 +343,9 @@ func (a *AnswersAPIService) ListAnswersExecute(r ApiListAnswersRequest) (*Answer
 	}
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
+	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
 	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")

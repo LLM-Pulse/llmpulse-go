@@ -18,6 +18,10 @@ Name | Type | Description | Notes
 **AppUrl** | Pointer to **string** | Opens this prompt in the app. The link names its project, so it opens there for any user with access to that project | [optional] 
 **CountryCode** | Pointer to **NullableString** | Country of the prompt, as in /dimensions/prompts | [optional] 
 **LanguageCode** | Pointer to **NullableString** | Language of the prompt, as in /dimensions/prompts | [optional] 
+**Location** | Pointer to [**NullableTrackingLocation**](TrackingLocation.md) |  | [optional] 
+**LocationId** | Pointer to **NullableInt32** | Saved tracking location ID, or null for country-level prompts | [optional] 
+**LocationLabel** | Pointer to **NullableString** | Saved tracking location label, or null for country-level prompts | [optional] 
+**LocationKind** | Pointer to **NullableString** | Saved tracking location kind (city, neighborhood or point), or null for country-level prompts | [optional] 
 **PromptType** | Pointer to **NullableString** | Search intent: informational, navigational, commercial or transactional. Null until the prompt is classified | [optional] 
 **BrandKind** | Pointer to **NullableString** | Brand focus: brand, brand_other or non_brand. Null until the prompt is classified | [optional] 
 **Tags** | Pointer to [**[]TagRef**](TagRef.md) | Every tag the prompt belongs to | [optional] 
@@ -438,6 +442,146 @@ HasLanguageCode returns a boolean if a field has been set.
 `func (o *PromptSummaryRow) UnsetLanguageCode()`
 
 UnsetLanguageCode ensures that no value is present for LanguageCode, not even an explicit nil
+### GetLocation
+
+`func (o *PromptSummaryRow) GetLocation() TrackingLocation`
+
+GetLocation returns the Location field if non-nil, zero value otherwise.
+
+### GetLocationOk
+
+`func (o *PromptSummaryRow) GetLocationOk() (*TrackingLocation, bool)`
+
+GetLocationOk returns a tuple with the Location field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocation
+
+`func (o *PromptSummaryRow) SetLocation(v TrackingLocation)`
+
+SetLocation sets Location field to given value.
+
+### HasLocation
+
+`func (o *PromptSummaryRow) HasLocation() bool`
+
+HasLocation returns a boolean if a field has been set.
+
+### SetLocationNil
+
+`func (o *PromptSummaryRow) SetLocationNil(b bool)`
+
+ SetLocationNil sets the value for Location to be an explicit nil
+
+### UnsetLocation
+`func (o *PromptSummaryRow) UnsetLocation()`
+
+UnsetLocation ensures that no value is present for Location, not even an explicit nil
+### GetLocationId
+
+`func (o *PromptSummaryRow) GetLocationId() int32`
+
+GetLocationId returns the LocationId field if non-nil, zero value otherwise.
+
+### GetLocationIdOk
+
+`func (o *PromptSummaryRow) GetLocationIdOk() (*int32, bool)`
+
+GetLocationIdOk returns a tuple with the LocationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocationId
+
+`func (o *PromptSummaryRow) SetLocationId(v int32)`
+
+SetLocationId sets LocationId field to given value.
+
+### HasLocationId
+
+`func (o *PromptSummaryRow) HasLocationId() bool`
+
+HasLocationId returns a boolean if a field has been set.
+
+### SetLocationIdNil
+
+`func (o *PromptSummaryRow) SetLocationIdNil(b bool)`
+
+ SetLocationIdNil sets the value for LocationId to be an explicit nil
+
+### UnsetLocationId
+`func (o *PromptSummaryRow) UnsetLocationId()`
+
+UnsetLocationId ensures that no value is present for LocationId, not even an explicit nil
+### GetLocationLabel
+
+`func (o *PromptSummaryRow) GetLocationLabel() string`
+
+GetLocationLabel returns the LocationLabel field if non-nil, zero value otherwise.
+
+### GetLocationLabelOk
+
+`func (o *PromptSummaryRow) GetLocationLabelOk() (*string, bool)`
+
+GetLocationLabelOk returns a tuple with the LocationLabel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocationLabel
+
+`func (o *PromptSummaryRow) SetLocationLabel(v string)`
+
+SetLocationLabel sets LocationLabel field to given value.
+
+### HasLocationLabel
+
+`func (o *PromptSummaryRow) HasLocationLabel() bool`
+
+HasLocationLabel returns a boolean if a field has been set.
+
+### SetLocationLabelNil
+
+`func (o *PromptSummaryRow) SetLocationLabelNil(b bool)`
+
+ SetLocationLabelNil sets the value for LocationLabel to be an explicit nil
+
+### UnsetLocationLabel
+`func (o *PromptSummaryRow) UnsetLocationLabel()`
+
+UnsetLocationLabel ensures that no value is present for LocationLabel, not even an explicit nil
+### GetLocationKind
+
+`func (o *PromptSummaryRow) GetLocationKind() string`
+
+GetLocationKind returns the LocationKind field if non-nil, zero value otherwise.
+
+### GetLocationKindOk
+
+`func (o *PromptSummaryRow) GetLocationKindOk() (*string, bool)`
+
+GetLocationKindOk returns a tuple with the LocationKind field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocationKind
+
+`func (o *PromptSummaryRow) SetLocationKind(v string)`
+
+SetLocationKind sets LocationKind field to given value.
+
+### HasLocationKind
+
+`func (o *PromptSummaryRow) HasLocationKind() bool`
+
+HasLocationKind returns a boolean if a field has been set.
+
+### SetLocationKindNil
+
+`func (o *PromptSummaryRow) SetLocationKindNil(b bool)`
+
+ SetLocationKindNil sets the value for LocationKind to be an explicit nil
+
+### UnsetLocationKind
+`func (o *PromptSummaryRow) UnsetLocationKind()`
+
+UnsetLocationKind ensures that no value is present for LocationKind, not even an explicit nil
 ### GetPromptType
 
 `func (o *PromptSummaryRow) GetPromptType() string`

@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -157,6 +157,7 @@ type ApiGetOwnedMediaSummaryRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	brandKind *string
 	range_ *int32
@@ -191,6 +192,12 @@ func (r ApiGetOwnedMediaSummaryRequest) CollectionId(collectionId string) ApiGet
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiGetOwnedMediaSummaryRequest) CountryCode(countryCode string) ApiGetOwnedMediaSummaryRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiGetOwnedMediaSummaryRequest) LocationId(locationId string) ApiGetOwnedMediaSummaryRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -280,6 +287,9 @@ func (a *OwnedMediaCommunitiesAPIService) GetOwnedMediaSummaryExecute(r ApiGetOw
 	}
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
+	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
 	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
@@ -395,6 +405,7 @@ type ApiListOwnedMediaRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	brandKind *string
 	range_ *int32
@@ -458,6 +469,12 @@ func (r ApiListOwnedMediaRequest) CollectionId(collectionId string) ApiListOwned
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListOwnedMediaRequest) CountryCode(countryCode string) ApiListOwnedMediaRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListOwnedMediaRequest) LocationId(locationId string) ApiListOwnedMediaRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -581,6 +598,9 @@ func (a *OwnedMediaCommunitiesAPIService) ListOwnedMediaExecute(r ApiListOwnedMe
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
 	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
+	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
 	}
@@ -686,6 +706,7 @@ type ApiListOwnedMediaCitingPromptsRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	brandKind *string
 	range_ *int32
@@ -743,6 +764,12 @@ func (r ApiListOwnedMediaCitingPromptsRequest) CollectionId(collectionId string)
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListOwnedMediaCitingPromptsRequest) CountryCode(countryCode string) ApiListOwnedMediaCitingPromptsRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListOwnedMediaCitingPromptsRequest) LocationId(locationId string) ApiListOwnedMediaCitingPromptsRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -858,6 +885,9 @@ func (a *OwnedMediaCommunitiesAPIService) ListOwnedMediaCitingPromptsExecute(r A
 	}
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
+	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
 	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
@@ -980,6 +1010,7 @@ type ApiListRedditCitationsRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	brandKind *string
 	range_ *int32
@@ -1065,6 +1096,12 @@ func (r ApiListRedditCitationsRequest) CollectionId(collectionId string) ApiList
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListRedditCitationsRequest) CountryCode(countryCode string) ApiListRedditCitationsRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListRedditCitationsRequest) LocationId(locationId string) ApiListRedditCitationsRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -1202,6 +1239,9 @@ func (a *OwnedMediaCommunitiesAPIService) ListRedditCitationsExecute(r ApiListRe
 	}
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
+	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
 	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")

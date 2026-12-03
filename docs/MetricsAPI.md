@@ -4,6 +4,7 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**GetLocationMetrics**](MetricsAPI.md#GetLocationMetrics) | **Get** /metrics/locations | Per-location visibility metrics
 [**GetPromptSummary**](MetricsAPI.md#GetPromptSummary) | **Get** /metrics/prompt_summary | Per-prompt metrics summary
 [**GetShareOfVoice**](MetricsAPI.md#GetShareOfVoice) | **Get** /metrics/sov | Share of Voice
 [**GetSummary**](MetricsAPI.md#GetSummary) | **Get** /metrics/summary | Aggregated metrics summary
@@ -12,9 +13,98 @@ Method | HTTP request | Description
 
 
 
+## GetLocationMetrics
+
+> LocationMetricsResponse GetLocationMetrics(ctx).ProjectId(projectId).Range_(range_).From(from).To(to).Model(model).CollectionId(collectionId).CollectionIds(collectionIds).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).BrandKind(brandKind).Output(output).Execute()
+
+Per-location visibility metrics
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+    "time"
+	openapiclient "github.com/LLM-Pulse/llmpulse-go"
+)
+
+func main() {
+	projectId := int32(56) // int32 | Project ID
+	range_ := int32(56) // int32 | Number of days to look back, today included. Required unless from is given, and from/to win when both are given: a request with neither range nor from, or a range that is not a plain positive number (even beside from/to), returns 422 ERR_INVALID_PARAM. (optional)
+	from := time.Now() // time.Time | Start of the window, instead of range (to then defaults to the end of today). Required unless range is given. (optional)
+	to := time.Now() // time.Time | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. (optional)
+	model := "model_example" // string | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
+	collectionId := "12,34" // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
+	collectionIds := []int32{int32(123)} // []int32 | Tags (collections) to include at once, as a union: one ID or a comma-separated list, e.g. collection_ids=12,15 (collection_ids[]=12&collection_ids[]=15 is also accepted). Combines with collection_id. An ID outside the project returns 422 ERR_INVALID_PARAM. (optional)
+	countryCode := "countryCode_example" // string | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+	locationId := "812,none" // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
+	languageCode := "languageCode_example" // string | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
+	brandKind := "brandKind_example" // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
+	output := "output_example" // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.MetricsAPI.GetLocationMetrics(context.Background()).ProjectId(projectId).Range_(range_).From(from).To(to).Model(model).CollectionId(collectionId).CollectionIds(collectionIds).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).BrandKind(brandKind).Output(output).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `MetricsAPI.GetLocationMetrics``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetLocationMetrics`: LocationMetricsResponse
+	fmt.Fprintf(os.Stdout, "Response from `MetricsAPI.GetLocationMetrics`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetLocationMetricsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **projectId** | **int32** | Project ID | 
+ **range_** | **int32** | Number of days to look back, today included. Required unless from is given, and from/to win when both are given: a request with neither range nor from, or a range that is not a plain positive number (even beside from/to), returns 422 ERR_INVALID_PARAM. | 
+ **from** | **time.Time** | Start of the window, instead of range (to then defaults to the end of today). Required unless range is given. | 
+ **to** | **time.Time** | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. | 
+ **model** | **string** | Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. | 
+ **collectionId** | **string** | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | 
+ **collectionIds** | **[]int32** | Tags (collections) to include at once, as a union: one ID or a comma-separated list, e.g. collection_ids&#x3D;12,15 (collection_ids[]&#x3D;12&amp;collection_ids[]&#x3D;15 is also accepted). Combines with collection_id. An ID outside the project returns 422 ERR_INVALID_PARAM. | 
+ **countryCode** | **string** | One ISO country code or a comma-separated list (e.g. US,GB,DE) | 
+ **locationId** | **string** | Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | 
+ **languageCode** | **string** | One ISO language code or a comma-separated list (e.g. en,es,de) | 
+ **brandKind** | **string** | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | 
+ **output** | **string** | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | 
+
+### Return type
+
+[**LocationMetricsResponse**](LocationMetricsResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetPromptSummary
 
-> PromptSummaryResponse GetPromptSummary(ctx).ProjectId(projectId).Range_(range_).From(from).To(to).Breakdown(breakdown).Model(model).CollectionId(collectionId).CountryCode(countryCode).LanguageCode(languageCode).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Sort(sort).SortDir(sortDir).Page(page).PerPage(perPage).Output(output).Execute()
+> PromptSummaryResponse GetPromptSummary(ctx).ProjectId(projectId).Range_(range_).From(from).To(to).Breakdown(breakdown).Model(model).CollectionId(collectionId).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Sort(sort).SortDir(sortDir).Page(page).PerPage(perPage).Output(output).Execute()
 
 Per-prompt metrics summary
 
@@ -42,6 +132,7 @@ func main() {
 	model := "model_example" // string | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
 	collectionId := "12,34" // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
 	countryCode := "countryCode_example" // string | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+	locationId := "812,none" // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
 	languageCode := "languageCode_example" // string | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
 	prompt := int32(56) // int32 | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
 	promptType := "promptType_example" // string | One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -54,7 +145,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MetricsAPI.GetPromptSummary(context.Background()).ProjectId(projectId).Range_(range_).From(from).To(to).Breakdown(breakdown).Model(model).CollectionId(collectionId).CountryCode(countryCode).LanguageCode(languageCode).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Sort(sort).SortDir(sortDir).Page(page).PerPage(perPage).Output(output).Execute()
+	resp, r, err := apiClient.MetricsAPI.GetPromptSummary(context.Background()).ProjectId(projectId).Range_(range_).From(from).To(to).Breakdown(breakdown).Model(model).CollectionId(collectionId).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Sort(sort).SortDir(sortDir).Page(page).PerPage(perPage).Output(output).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MetricsAPI.GetPromptSummary``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -83,6 +174,7 @@ Name | Type | Description  | Notes
  **model** | **string** | Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. | 
  **collectionId** | **string** | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | 
  **countryCode** | **string** | One ISO country code or a comma-separated list (e.g. US,GB,DE) | 
+ **locationId** | **string** | Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | 
  **languageCode** | **string** | One ISO language code or a comma-separated list (e.g. en,es,de) | 
  **prompt** | **int32** | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | 
  **promptType** | **string** | One prompt type or a comma-separated list: informational, navigational, commercial, transactional | 
@@ -113,7 +205,7 @@ Name | Type | Description  | Notes
 
 ## GetShareOfVoice
 
-> SovResponse GetShareOfVoice(ctx).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).Competitors(competitors).Model(model).CollectionId(collectionId).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Output(output).View(view).CountryCode(countryCode).LanguageCode(languageCode).IncludeProject(includeProject).Execute()
+> SovResponse GetShareOfVoice(ctx).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).Competitors(competitors).Model(model).CollectionId(collectionId).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Output(output).View(view).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).IncludeProject(includeProject).Execute()
 
 Share of Voice
 
@@ -147,12 +239,13 @@ func main() {
 	output := "output_example" // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
 	view := "view_example" // string | Which Share of Voice projection to flatten. It applies only together with 'output'; an unknown value returns 422 ERR_INVALID_PARAM with or without it. 'over_time' (default) is one row per date and actor, 'current' the ranked snapshot, 'breakdown' the Top 4 plus Others. (optional) (default to "over_time")
 	countryCode := "countryCode_example" // string | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+	locationId := "812,none" // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
 	languageCode := "languageCode_example" // string | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
 	includeProject := true // bool |  (optional) (default to true)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MetricsAPI.GetShareOfVoice(context.Background()).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).Competitors(competitors).Model(model).CollectionId(collectionId).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Output(output).View(view).CountryCode(countryCode).LanguageCode(languageCode).IncludeProject(includeProject).Execute()
+	resp, r, err := apiClient.MetricsAPI.GetShareOfVoice(context.Background()).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).Competitors(competitors).Model(model).CollectionId(collectionId).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Output(output).View(view).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).IncludeProject(includeProject).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MetricsAPI.GetShareOfVoice``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -187,6 +280,7 @@ Name | Type | Description  | Notes
  **output** | **string** | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | 
  **view** | **string** | Which Share of Voice projection to flatten. It applies only together with &#39;output&#39;; an unknown value returns 422 ERR_INVALID_PARAM with or without it. &#39;over_time&#39; (default) is one row per date and actor, &#39;current&#39; the ranked snapshot, &#39;breakdown&#39; the Top 4 plus Others. | [default to &quot;over_time&quot;]
  **countryCode** | **string** | One ISO country code or a comma-separated list (e.g. US,GB,DE) | 
+ **locationId** | **string** | Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | 
  **languageCode** | **string** | One ISO language code or a comma-separated list (e.g. en,es,de) | 
  **includeProject** | **bool** |  | [default to true]
 
@@ -210,7 +304,7 @@ Name | Type | Description  | Notes
 
 ## GetSummary
 
-> SummaryResponse GetSummary(ctx).ProjectId(projectId).Metrics(metrics).Granularity(granularity).Range_(range_).From(from).To(to).Competitors(competitors).Model(model).CollectionId(collectionId).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Output(output).CountryCode(countryCode).LanguageCode(languageCode).IncludeProject(includeProject).Execute()
+> SummaryResponse GetSummary(ctx).ProjectId(projectId).Metrics(metrics).Granularity(granularity).Range_(range_).From(from).To(to).Competitors(competitors).Model(model).CollectionId(collectionId).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Output(output).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).IncludeProject(includeProject).Execute()
 
 Aggregated metrics summary
 
@@ -244,12 +338,13 @@ func main() {
 	brandKind := "brandKind_example" // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
 	output := "output_example" // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
 	countryCode := "countryCode_example" // string | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+	locationId := "812,none" // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
 	languageCode := "languageCode_example" // string | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
 	includeProject := true // bool |  (optional) (default to true)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MetricsAPI.GetSummary(context.Background()).ProjectId(projectId).Metrics(metrics).Granularity(granularity).Range_(range_).From(from).To(to).Competitors(competitors).Model(model).CollectionId(collectionId).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Output(output).CountryCode(countryCode).LanguageCode(languageCode).IncludeProject(includeProject).Execute()
+	resp, r, err := apiClient.MetricsAPI.GetSummary(context.Background()).ProjectId(projectId).Metrics(metrics).Granularity(granularity).Range_(range_).From(from).To(to).Competitors(competitors).Model(model).CollectionId(collectionId).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Output(output).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).IncludeProject(includeProject).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MetricsAPI.GetSummary``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -284,6 +379,7 @@ Name | Type | Description  | Notes
  **brandKind** | **string** | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | 
  **output** | **string** | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | 
  **countryCode** | **string** | One ISO country code or a comma-separated list (e.g. US,GB,DE) | 
+ **locationId** | **string** | Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | 
  **languageCode** | **string** | One ISO language code or a comma-separated list (e.g. en,es,de) | 
  **includeProject** | **bool** |  | [default to true]
 
@@ -307,7 +403,7 @@ Name | Type | Description  | Notes
 
 ## GetTimeseries
 
-> TimeseriesResponse GetTimeseries(ctx).ProjectId(projectId).Metrics(metrics).Granularity(granularity).Range_(range_).From(from).To(to).Competitors(competitors).Model(model).CollectionId(collectionId).CountryCode(countryCode).LanguageCode(languageCode).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).IncludeProject(includeProject).Output(output).Execute()
+> TimeseriesResponse GetTimeseries(ctx).ProjectId(projectId).Metrics(metrics).Granularity(granularity).Range_(range_).From(from).To(to).Competitors(competitors).Model(model).CollectionId(collectionId).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).IncludeProject(includeProject).Output(output).Execute()
 
 Time-series metrics
 
@@ -337,6 +433,7 @@ func main() {
 	model := "model_example" // string | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
 	collectionId := "12,34" // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
 	countryCode := "countryCode_example" // string | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+	locationId := "812,none" // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
 	languageCode := "languageCode_example" // string | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
 	prompt := int32(56) // int32 | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
 	promptType := "promptType_example" // string | One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -346,7 +443,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MetricsAPI.GetTimeseries(context.Background()).ProjectId(projectId).Metrics(metrics).Granularity(granularity).Range_(range_).From(from).To(to).Competitors(competitors).Model(model).CollectionId(collectionId).CountryCode(countryCode).LanguageCode(languageCode).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).IncludeProject(includeProject).Output(output).Execute()
+	resp, r, err := apiClient.MetricsAPI.GetTimeseries(context.Background()).ProjectId(projectId).Metrics(metrics).Granularity(granularity).Range_(range_).From(from).To(to).Competitors(competitors).Model(model).CollectionId(collectionId).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).IncludeProject(includeProject).Output(output).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MetricsAPI.GetTimeseries``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -377,6 +474,7 @@ Name | Type | Description  | Notes
  **model** | **string** | Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. | 
  **collectionId** | **string** | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | 
  **countryCode** | **string** | One ISO country code or a comma-separated list (e.g. US,GB,DE) | 
+ **locationId** | **string** | Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | 
  **languageCode** | **string** | One ISO language code or a comma-separated list (e.g. en,es,de) | 
  **prompt** | **int32** | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | 
  **promptType** | **string** | One prompt type or a comma-separated list: informational, navigational, commercial, transactional | 
@@ -404,7 +502,7 @@ Name | Type | Description  | Notes
 
 ## GetTopSources
 
-> TopSourcesResponse GetTopSources(ctx).ProjectId(projectId).Range_(range_).From(from).To(to).Model(model).CollectionId(collectionId).CountryCode(countryCode).LanguageCode(languageCode).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Sort(sort).Query(query).Page(page).PerPage(perPage).Output(output).CollectionIds(collectionIds).Domains(domains).Execute()
+> TopSourcesResponse GetTopSources(ctx).ProjectId(projectId).Range_(range_).From(from).To(to).Model(model).CollectionId(collectionId).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Sort(sort).Query(query).Page(page).PerPage(perPage).Output(output).CollectionIds(collectionIds).Domains(domains).Execute()
 
 Top cited sources
 
@@ -431,6 +529,7 @@ func main() {
 	model := "model_example" // string | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
 	collectionId := "12,34" // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
 	countryCode := "countryCode_example" // string | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+	locationId := "812,none" // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
 	languageCode := "languageCode_example" // string | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
 	prompt := int32(56) // int32 | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
 	promptType := "promptType_example" // string | One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -445,7 +544,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MetricsAPI.GetTopSources(context.Background()).ProjectId(projectId).Range_(range_).From(from).To(to).Model(model).CollectionId(collectionId).CountryCode(countryCode).LanguageCode(languageCode).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Sort(sort).Query(query).Page(page).PerPage(perPage).Output(output).CollectionIds(collectionIds).Domains(domains).Execute()
+	resp, r, err := apiClient.MetricsAPI.GetTopSources(context.Background()).ProjectId(projectId).Range_(range_).From(from).To(to).Model(model).CollectionId(collectionId).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).Prompt(prompt).PromptType(promptType).BrandKind(brandKind).Sort(sort).Query(query).Page(page).PerPage(perPage).Output(output).CollectionIds(collectionIds).Domains(domains).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MetricsAPI.GetTopSources``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -473,6 +572,7 @@ Name | Type | Description  | Notes
  **model** | **string** | Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. | 
  **collectionId** | **string** | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | 
  **countryCode** | **string** | One ISO country code or a comma-separated list (e.g. US,GB,DE) | 
+ **locationId** | **string** | Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | 
  **languageCode** | **string** | One ISO language code or a comma-separated list (e.g. en,es,de) | 
  **prompt** | **int32** | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | 
  **promptType** | **string** | One prompt type or a comma-separated list: informational, navigational, commercial, transactional | 

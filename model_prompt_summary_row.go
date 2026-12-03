@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -38,6 +38,13 @@ type PromptSummaryRow struct {
 	CountryCode NullableString `json:"country_code,omitempty"`
 	// Language of the prompt, as in /dimensions/prompts
 	LanguageCode NullableString `json:"language_code,omitempty"`
+	Location NullableTrackingLocation `json:"location,omitempty"`
+	// Saved tracking location ID, or null for country-level prompts
+	LocationId NullableInt32 `json:"location_id,omitempty"`
+	// Saved tracking location label, or null for country-level prompts
+	LocationLabel NullableString `json:"location_label,omitempty"`
+	// Saved tracking location kind (city, neighborhood or point), or null for country-level prompts
+	LocationKind NullableString `json:"location_kind,omitempty"`
 	// Search intent: informational, navigational, commercial or transactional. Null until the prompt is classified
 	PromptType NullableString `json:"prompt_type,omitempty"`
 	// Brand focus: brand, brand_other or non_brand. Null until the prompt is classified
@@ -565,6 +572,174 @@ func (o *PromptSummaryRow) UnsetLanguageCode() {
 	o.LanguageCode.Unset()
 }
 
+// GetLocation returns the Location field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PromptSummaryRow) GetLocation() TrackingLocation {
+	if o == nil || IsNil(o.Location.Get()) {
+		var ret TrackingLocation
+		return ret
+	}
+	return *o.Location.Get()
+}
+
+// GetLocationOk returns a tuple with the Location field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PromptSummaryRow) GetLocationOk() (*TrackingLocation, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Location.Get(), o.Location.IsSet()
+}
+
+// HasLocation returns a boolean if a field has been set.
+func (o *PromptSummaryRow) HasLocation() bool {
+	if o != nil && o.Location.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocation gets a reference to the given NullableTrackingLocation and assigns it to the Location field.
+func (o *PromptSummaryRow) SetLocation(v TrackingLocation) {
+	o.Location.Set(&v)
+}
+// SetLocationNil sets the value for Location to be an explicit nil
+func (o *PromptSummaryRow) SetLocationNil() {
+	o.Location.Set(nil)
+}
+
+// UnsetLocation ensures that no value is present for Location, not even an explicit nil
+func (o *PromptSummaryRow) UnsetLocation() {
+	o.Location.Unset()
+}
+
+// GetLocationId returns the LocationId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PromptSummaryRow) GetLocationId() int32 {
+	if o == nil || IsNil(o.LocationId.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.LocationId.Get()
+}
+
+// GetLocationIdOk returns a tuple with the LocationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PromptSummaryRow) GetLocationIdOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LocationId.Get(), o.LocationId.IsSet()
+}
+
+// HasLocationId returns a boolean if a field has been set.
+func (o *PromptSummaryRow) HasLocationId() bool {
+	if o != nil && o.LocationId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationId gets a reference to the given NullableInt32 and assigns it to the LocationId field.
+func (o *PromptSummaryRow) SetLocationId(v int32) {
+	o.LocationId.Set(&v)
+}
+// SetLocationIdNil sets the value for LocationId to be an explicit nil
+func (o *PromptSummaryRow) SetLocationIdNil() {
+	o.LocationId.Set(nil)
+}
+
+// UnsetLocationId ensures that no value is present for LocationId, not even an explicit nil
+func (o *PromptSummaryRow) UnsetLocationId() {
+	o.LocationId.Unset()
+}
+
+// GetLocationLabel returns the LocationLabel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PromptSummaryRow) GetLocationLabel() string {
+	if o == nil || IsNil(o.LocationLabel.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LocationLabel.Get()
+}
+
+// GetLocationLabelOk returns a tuple with the LocationLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PromptSummaryRow) GetLocationLabelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LocationLabel.Get(), o.LocationLabel.IsSet()
+}
+
+// HasLocationLabel returns a boolean if a field has been set.
+func (o *PromptSummaryRow) HasLocationLabel() bool {
+	if o != nil && o.LocationLabel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationLabel gets a reference to the given NullableString and assigns it to the LocationLabel field.
+func (o *PromptSummaryRow) SetLocationLabel(v string) {
+	o.LocationLabel.Set(&v)
+}
+// SetLocationLabelNil sets the value for LocationLabel to be an explicit nil
+func (o *PromptSummaryRow) SetLocationLabelNil() {
+	o.LocationLabel.Set(nil)
+}
+
+// UnsetLocationLabel ensures that no value is present for LocationLabel, not even an explicit nil
+func (o *PromptSummaryRow) UnsetLocationLabel() {
+	o.LocationLabel.Unset()
+}
+
+// GetLocationKind returns the LocationKind field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PromptSummaryRow) GetLocationKind() string {
+	if o == nil || IsNil(o.LocationKind.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LocationKind.Get()
+}
+
+// GetLocationKindOk returns a tuple with the LocationKind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PromptSummaryRow) GetLocationKindOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LocationKind.Get(), o.LocationKind.IsSet()
+}
+
+// HasLocationKind returns a boolean if a field has been set.
+func (o *PromptSummaryRow) HasLocationKind() bool {
+	if o != nil && o.LocationKind.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationKind gets a reference to the given NullableString and assigns it to the LocationKind field.
+func (o *PromptSummaryRow) SetLocationKind(v string) {
+	o.LocationKind.Set(&v)
+}
+// SetLocationKindNil sets the value for LocationKind to be an explicit nil
+func (o *PromptSummaryRow) SetLocationKindNil() {
+	o.LocationKind.Set(nil)
+}
+
+// UnsetLocationKind ensures that no value is present for LocationKind, not even an explicit nil
+func (o *PromptSummaryRow) UnsetLocationKind() {
+	o.LocationKind.Unset()
+}
+
 // GetPromptType returns the PromptType field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PromptSummaryRow) GetPromptType() string {
 	if o == nil || IsNil(o.PromptType.Get()) {
@@ -1016,6 +1191,18 @@ func (o PromptSummaryRow) ToMap() (map[string]interface{}, error) {
 	}
 	if o.LanguageCode.IsSet() {
 		toSerialize["language_code"] = o.LanguageCode.Get()
+	}
+	if o.Location.IsSet() {
+		toSerialize["location"] = o.Location.Get()
+	}
+	if o.LocationId.IsSet() {
+		toSerialize["location_id"] = o.LocationId.Get()
+	}
+	if o.LocationLabel.IsSet() {
+		toSerialize["location_label"] = o.LocationLabel.Get()
+	}
+	if o.LocationKind.IsSet() {
+		toSerialize["location_kind"] = o.LocationKind.Get()
 	}
 	if o.PromptType.IsSet() {
 		toSerialize["prompt_type"] = o.PromptType.Get()

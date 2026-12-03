@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -27,6 +27,10 @@ type PromptsCreateRequest struct {
 	Prompts []string `json:"prompts"`
 	CountryCode string `json:"country_code"`
 	LanguageCode string `json:"language_code"`
+	// Optional saved tracking location IDs (same country_code as the request) to create prompts for. Each prompt text is created once per target. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+	LocationIds []int32 `json:"location_ids,omitempty"`
+	// When location_ids is given, whether to also create the country-level prompt without a location (defaults to true). Set false to create prompts only for the selected location_ids.
+	IncludeCountry *bool `json:"include_country,omitempty"`
 }
 
 type _PromptsCreateRequest PromptsCreateRequest
@@ -41,6 +45,8 @@ func NewPromptsCreateRequest(projectId int32, prompts []string, countryCode stri
 	this.Prompts = prompts
 	this.CountryCode = countryCode
 	this.LanguageCode = languageCode
+	var includeCountry bool = true
+	this.IncludeCountry = &includeCountry
 	return &this
 }
 
@@ -49,6 +55,8 @@ func NewPromptsCreateRequest(projectId int32, prompts []string, countryCode stri
 // but it doesn't guarantee that properties required by API are set
 func NewPromptsCreateRequestWithDefaults() *PromptsCreateRequest {
 	this := PromptsCreateRequest{}
+	var includeCountry bool = true
+	this.IncludeCountry = &includeCountry
 	return &this
 }
 
@@ -148,6 +156,70 @@ func (o *PromptsCreateRequest) SetLanguageCode(v string) {
 	o.LanguageCode = v
 }
 
+// GetLocationIds returns the LocationIds field value if set, zero value otherwise.
+func (o *PromptsCreateRequest) GetLocationIds() []int32 {
+	if o == nil || IsNil(o.LocationIds) {
+		var ret []int32
+		return ret
+	}
+	return o.LocationIds
+}
+
+// GetLocationIdsOk returns a tuple with the LocationIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PromptsCreateRequest) GetLocationIdsOk() ([]int32, bool) {
+	if o == nil || IsNil(o.LocationIds) {
+		return nil, false
+	}
+	return o.LocationIds, true
+}
+
+// HasLocationIds returns a boolean if a field has been set.
+func (o *PromptsCreateRequest) HasLocationIds() bool {
+	if o != nil && !IsNil(o.LocationIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationIds gets a reference to the given []int32 and assigns it to the LocationIds field.
+func (o *PromptsCreateRequest) SetLocationIds(v []int32) {
+	o.LocationIds = v
+}
+
+// GetIncludeCountry returns the IncludeCountry field value if set, zero value otherwise.
+func (o *PromptsCreateRequest) GetIncludeCountry() bool {
+	if o == nil || IsNil(o.IncludeCountry) {
+		var ret bool
+		return ret
+	}
+	return *o.IncludeCountry
+}
+
+// GetIncludeCountryOk returns a tuple with the IncludeCountry field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PromptsCreateRequest) GetIncludeCountryOk() (*bool, bool) {
+	if o == nil || IsNil(o.IncludeCountry) {
+		return nil, false
+	}
+	return o.IncludeCountry, true
+}
+
+// HasIncludeCountry returns a boolean if a field has been set.
+func (o *PromptsCreateRequest) HasIncludeCountry() bool {
+	if o != nil && !IsNil(o.IncludeCountry) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncludeCountry gets a reference to the given bool and assigns it to the IncludeCountry field.
+func (o *PromptsCreateRequest) SetIncludeCountry(v bool) {
+	o.IncludeCountry = &v
+}
+
 func (o PromptsCreateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -162,6 +234,12 @@ func (o PromptsCreateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["prompts"] = o.Prompts
 	toSerialize["country_code"] = o.CountryCode
 	toSerialize["language_code"] = o.LanguageCode
+	if !IsNil(o.LocationIds) {
+		toSerialize["location_ids"] = o.LocationIds
+	}
+	if !IsNil(o.IncludeCountry) {
+		toSerialize["include_country"] = o.IncludeCountry
+	}
 	return toSerialize, nil
 }
 

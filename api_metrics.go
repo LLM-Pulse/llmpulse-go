@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -24,6 +24,269 @@ import (
 // MetricsAPIService MetricsAPI service
 type MetricsAPIService service
 
+type ApiGetLocationMetricsRequest struct {
+	ctx context.Context
+	ApiService *MetricsAPIService
+	projectId *int32
+	range_ *int32
+	from *time.Time
+	to *time.Time
+	model *string
+	collectionId *string
+	collectionIds *[]int32
+	countryCode *string
+	locationId *string
+	languageCode *string
+	brandKind *string
+	output *string
+}
+
+// Project ID
+func (r ApiGetLocationMetricsRequest) ProjectId(projectId int32) ApiGetLocationMetricsRequest {
+	r.projectId = &projectId
+	return r
+}
+
+// Number of days to look back, today included. Required unless from is given, and from/to win when both are given: a request with neither range nor from, or a range that is not a plain positive number (even beside from/to), returns 422 ERR_INVALID_PARAM.
+func (r ApiGetLocationMetricsRequest) Range_(range_ int32) ApiGetLocationMetricsRequest {
+	r.range_ = &range_
+	return r
+}
+
+// Start of the window, instead of range (to then defaults to the end of today). Required unless range is given.
+func (r ApiGetLocationMetricsRequest) From(from time.Time) ApiGetLocationMetricsRequest {
+	r.from = &from
+	return r
+}
+
+// End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier.
+func (r ApiGetLocationMetricsRequest) To(to time.Time) ApiGetLocationMetricsRequest {
+	r.to = &to
+	return r
+}
+
+// Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview.
+func (r ApiGetLocationMetricsRequest) Model(model string) ApiGetLocationMetricsRequest {
+	r.model = &model
+	return r
+}
+
+// One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
+func (r ApiGetLocationMetricsRequest) CollectionId(collectionId string) ApiGetLocationMetricsRequest {
+	r.collectionId = &collectionId
+	return r
+}
+
+// Tags (collections) to include at once, as a union: one ID or a comma-separated list, e.g. collection_ids&#x3D;12,15 (collection_ids[]&#x3D;12&amp;collection_ids[]&#x3D;15 is also accepted). Combines with collection_id. An ID outside the project returns 422 ERR_INVALID_PARAM.
+func (r ApiGetLocationMetricsRequest) CollectionIds(collectionIds []int32) ApiGetLocationMetricsRequest {
+	r.collectionIds = &collectionIds
+	return r
+}
+
+// One ISO country code or a comma-separated list (e.g. US,GB,DE)
+func (r ApiGetLocationMetricsRequest) CountryCode(countryCode string) ApiGetLocationMetricsRequest {
+	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiGetLocationMetricsRequest) LocationId(locationId string) ApiGetLocationMetricsRequest {
+	r.locationId = &locationId
+	return r
+}
+
+// One ISO language code or a comma-separated list (e.g. en,es,de)
+func (r ApiGetLocationMetricsRequest) LanguageCode(languageCode string) ApiGetLocationMetricsRequest {
+	r.languageCode = &languageCode
+	return r
+}
+
+// Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
+func (r ApiGetLocationMetricsRequest) BrandKind(brandKind string) ApiGetLocationMetricsRequest {
+	r.brandKind = &brandKind
+	return r
+}
+
+// Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON.
+func (r ApiGetLocationMetricsRequest) Output(output string) ApiGetLocationMetricsRequest {
+	r.output = &output
+	return r
+}
+
+func (r ApiGetLocationMetricsRequest) Execute() (*LocationMetricsResponse, *http.Response, error) {
+	return r.ApiService.GetLocationMetricsExecute(r)
+}
+
+/*
+GetLocationMetrics Per-location visibility metrics
+
+Per-location AI visibility comparison for every saved tracking location in the project. Returns Mention Rate, country baseline (matching unlocated prompts in the same country restricted to models that answered the location) and delta in percentage points, AI Visibility Score, average mention position, local leader (brand or active competitor on non_brand prompts only), models asked, and per-model breakdown. Supports flat and CSV output. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGetLocationMetricsRequest
+*/
+func (a *MetricsAPIService) GetLocationMetrics(ctx context.Context) ApiGetLocationMetricsRequest {
+	return ApiGetLocationMetricsRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return LocationMetricsResponse
+func (a *MetricsAPIService) GetLocationMetricsExecute(r ApiGetLocationMetricsRequest) (*LocationMetricsResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *LocationMetricsResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MetricsAPIService.GetLocationMetrics")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/metrics/locations"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.projectId == nil {
+		return localVarReturnValue, nil, reportError("projectId is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "project_id", r.projectId, "form", "")
+	if r.range_ != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "range", r.range_, "form", "")
+	}
+	if r.from != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "from", r.from, "form", "")
+	}
+	if r.to != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "to", r.to, "form", "")
+	}
+	if r.model != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "model", r.model, "form", "")
+	}
+	if r.collectionId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "collection_id", r.collectionId, "form", "")
+	}
+	if r.collectionIds != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "collection_ids", r.collectionIds, "form", "csv")
+	}
+	if r.countryCode != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
+	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
+	}
+	if r.languageCode != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
+	}
+	if r.brandKind != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "brand_kind", r.brandKind, "form", "")
+	}
+	if r.output != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "output", r.output, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ApiError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ApiError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ApiError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v ApiError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGetPromptSummaryRequest struct {
 	ctx context.Context
 	ApiService *MetricsAPIService
@@ -35,6 +298,7 @@ type ApiGetPromptSummaryRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	prompt *int32
 	promptType *string
@@ -91,6 +355,12 @@ func (r ApiGetPromptSummaryRequest) CollectionId(collectionId string) ApiGetProm
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiGetPromptSummaryRequest) CountryCode(countryCode string) ApiGetPromptSummaryRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiGetPromptSummaryRequest) LocationId(locationId string) ApiGetPromptSummaryRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -208,6 +478,9 @@ func (a *MetricsAPIService) GetPromptSummaryExecute(r ApiGetPromptSummaryRequest
 	}
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
+	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
 	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
@@ -333,6 +606,7 @@ type ApiGetShareOfVoiceRequest struct {
 	output *string
 	view *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	includeProject *bool
 }
@@ -417,6 +691,12 @@ func (r ApiGetShareOfVoiceRequest) View(view string) ApiGetShareOfVoiceRequest {
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiGetShareOfVoiceRequest) CountryCode(countryCode string) ApiGetShareOfVoiceRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiGetShareOfVoiceRequest) LocationId(locationId string) ApiGetShareOfVoiceRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -518,6 +798,9 @@ func (a *MetricsAPIService) GetShareOfVoiceExecute(r ApiGetShareOfVoiceRequest) 
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
 	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
+	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
 	}
@@ -599,6 +882,7 @@ type ApiGetSummaryRequest struct {
 	brandKind *string
 	output *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	includeProject *bool
 }
@@ -683,6 +967,12 @@ func (r ApiGetSummaryRequest) Output(output string) ApiGetSummaryRequest {
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiGetSummaryRequest) CountryCode(countryCode string) ApiGetSummaryRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiGetSummaryRequest) LocationId(locationId string) ApiGetSummaryRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -779,6 +1069,9 @@ func (a *MetricsAPIService) GetSummaryExecute(r ApiGetSummaryRequest) (*SummaryR
 	}
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
+	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
 	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
@@ -889,6 +1182,7 @@ type ApiGetTimeseriesRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	prompt *int32
 	promptType *string
@@ -953,6 +1247,12 @@ func (r ApiGetTimeseriesRequest) CollectionId(collectionId string) ApiGetTimeser
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiGetTimeseriesRequest) CountryCode(countryCode string) ApiGetTimeseriesRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiGetTimeseriesRequest) LocationId(locationId string) ApiGetTimeseriesRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -1061,6 +1361,9 @@ func (a *MetricsAPIService) GetTimeseriesExecute(r ApiGetTimeseriesRequest) (*Ti
 	}
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
+	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
 	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
@@ -1191,6 +1494,7 @@ type ApiGetTopSourcesRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	prompt *int32
 	promptType *string
@@ -1243,6 +1547,12 @@ func (r ApiGetTopSourcesRequest) CollectionId(collectionId string) ApiGetTopSour
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiGetTopSourcesRequest) CountryCode(countryCode string) ApiGetTopSourcesRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiGetTopSourcesRequest) LocationId(locationId string) ApiGetTopSourcesRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -1370,6 +1680,9 @@ func (a *MetricsAPIService) GetTopSourcesExecute(r ApiGetTopSourcesRequest) (*To
 	}
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
+	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
 	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")

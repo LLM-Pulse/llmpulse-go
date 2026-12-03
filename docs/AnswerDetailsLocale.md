@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CountryCode** | Pointer to **NullableString** |  | [optional] 
 **LanguageCode** | Pointer to **NullableString** |  | [optional] 
+**Location** | Pointer to [**NullableTrackingLocation**](TrackingLocation.md) |  | [optional] 
 
 ## Methods
 
@@ -96,6 +97,41 @@ HasLanguageCode returns a boolean if a field has been set.
 `func (o *AnswerDetailsLocale) UnsetLanguageCode()`
 
 UnsetLanguageCode ensures that no value is present for LanguageCode, not even an explicit nil
+### GetLocation
+
+`func (o *AnswerDetailsLocale) GetLocation() TrackingLocation`
+
+GetLocation returns the Location field if non-nil, zero value otherwise.
+
+### GetLocationOk
+
+`func (o *AnswerDetailsLocale) GetLocationOk() (*TrackingLocation, bool)`
+
+GetLocationOk returns a tuple with the Location field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocation
+
+`func (o *AnswerDetailsLocale) SetLocation(v TrackingLocation)`
+
+SetLocation sets Location field to given value.
+
+### HasLocation
+
+`func (o *AnswerDetailsLocale) HasLocation() bool`
+
+HasLocation returns a boolean if a field has been set.
+
+### SetLocationNil
+
+`func (o *AnswerDetailsLocale) SetLocationNil(b bool)`
+
+ SetLocationNil sets the value for Location to be an explicit nil
+
+### UnsetLocation
+`func (o *AnswerDetailsLocale) UnsetLocation()`
+
+UnsetLocation ensures that no value is present for Location, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

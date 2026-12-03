@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -34,6 +34,7 @@ type FactCheckFindingResponse struct {
 	// When someone marked the source of the error fixed
 	FixedAt NullableTime `json:"fixed_at,omitempty"`
 	ProjectId int32 `json:"project_id"`
+	FactSheet NullableFactCheckSheetRef `json:"fact_sheet,omitempty"`
 	From *string `json:"from,omitempty"`
 	To *string `json:"to,omitempty"`
 	// Why the claim is wrong
@@ -326,6 +327,48 @@ func (o *FactCheckFindingResponse) GetProjectIdOk() (*int32, bool) {
 // SetProjectId sets field value
 func (o *FactCheckFindingResponse) SetProjectId(v int32) {
 	o.ProjectId = v
+}
+
+// GetFactSheet returns the FactSheet field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FactCheckFindingResponse) GetFactSheet() FactCheckSheetRef {
+	if o == nil || IsNil(o.FactSheet.Get()) {
+		var ret FactCheckSheetRef
+		return ret
+	}
+	return *o.FactSheet.Get()
+}
+
+// GetFactSheetOk returns a tuple with the FactSheet field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FactCheckFindingResponse) GetFactSheetOk() (*FactCheckSheetRef, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FactSheet.Get(), o.FactSheet.IsSet()
+}
+
+// HasFactSheet returns a boolean if a field has been set.
+func (o *FactCheckFindingResponse) HasFactSheet() bool {
+	if o != nil && o.FactSheet.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFactSheet gets a reference to the given NullableFactCheckSheetRef and assigns it to the FactSheet field.
+func (o *FactCheckFindingResponse) SetFactSheet(v FactCheckSheetRef) {
+	o.FactSheet.Set(&v)
+}
+// SetFactSheetNil sets the value for FactSheet to be an explicit nil
+func (o *FactCheckFindingResponse) SetFactSheetNil() {
+	o.FactSheet.Set(nil)
+}
+
+// UnsetFactSheet ensures that no value is present for FactSheet, not even an explicit nil
+func (o *FactCheckFindingResponse) UnsetFactSheet() {
+	o.FactSheet.Unset()
 }
 
 // GetFrom returns the From field value if set, zero value otherwise.
@@ -1054,6 +1097,9 @@ func (o FactCheckFindingResponse) ToMap() (map[string]interface{}, error) {
 		toSerialize["fixed_at"] = o.FixedAt.Get()
 	}
 	toSerialize["project_id"] = o.ProjectId
+	if o.FactSheet.IsSet() {
+		toSerialize["fact_sheet"] = o.FactSheet.Get()
+	}
 	if !IsNil(o.From) {
 		toSerialize["from"] = o.From
 	}

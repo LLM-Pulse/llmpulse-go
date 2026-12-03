@@ -6,12 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ProjectId** | **int32** |  | 
 **Enabled** | **bool** | Fact Check is on for the project. When false every count is zero. | 
+**FactSheet** | Pointer to [**NullableFactCheckSheetRef**](FactCheckSheetRef.md) |  | [optional] 
 **From** | **string** |  | 
 **To** | **string** |  | 
 **Model** | Pointer to **NullableString** | The AI model the counts are narrowed to, or null for all | [optional] 
-**FactsStatus** | Pointer to **NullableString** | The read of the brand&#39;s site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off | [optional] 
+**FactsStatus** | Pointer to **NullableString** | The read of the brand&#39;s site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off and for a fact sheet | [optional] 
 **FactsRefreshedAt** | Pointer to **NullableTime** |  | [optional] 
-**FirstResultsAt** | Pointer to **NullableTime** | When the first check finished. Null until then. | [optional] 
+**FirstResultsAt** | Pointer to **NullableTime** | When the first check against the website finished. Null until then, and for a fact sheet. | [optional] 
 **FirstCheck** | Pointer to [**FactCheckSummaryResponseFirstCheck**](FactCheckSummaryResponseFirstCheck.md) |  | [optional] 
 **AnswersChecked** | **int32** | Answers checked in the window | 
 **AnswersWithError** | Pointer to **int32** | Checked answers holding at least one confirmed error | [optional] 
@@ -84,6 +85,41 @@ and a boolean to check if the value has been set.
 SetEnabled sets Enabled field to given value.
 
 
+### GetFactSheet
+
+`func (o *FactCheckSummaryResponse) GetFactSheet() FactCheckSheetRef`
+
+GetFactSheet returns the FactSheet field if non-nil, zero value otherwise.
+
+### GetFactSheetOk
+
+`func (o *FactCheckSummaryResponse) GetFactSheetOk() (*FactCheckSheetRef, bool)`
+
+GetFactSheetOk returns a tuple with the FactSheet field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFactSheet
+
+`func (o *FactCheckSummaryResponse) SetFactSheet(v FactCheckSheetRef)`
+
+SetFactSheet sets FactSheet field to given value.
+
+### HasFactSheet
+
+`func (o *FactCheckSummaryResponse) HasFactSheet() bool`
+
+HasFactSheet returns a boolean if a field has been set.
+
+### SetFactSheetNil
+
+`func (o *FactCheckSummaryResponse) SetFactSheetNil(b bool)`
+
+ SetFactSheetNil sets the value for FactSheet to be an explicit nil
+
+### UnsetFactSheet
+`func (o *FactCheckSummaryResponse) UnsetFactSheet()`
+
+UnsetFactSheet ensures that no value is present for FactSheet, not even an explicit nil
 ### GetFrom
 
 `func (o *FactCheckSummaryResponse) GetFrom() string`

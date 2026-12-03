@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -32,15 +32,22 @@ type PromptRecord struct {
 	Tags []TagRef `json:"tags"`
 	CountryCode NullableString `json:"country_code"`
 	LanguageCode NullableString `json:"language_code"`
+	Location NullableTrackingLocation `json:"location,omitempty"`
+	// Saved tracking location ID, or null for country-level prompts
+	LocationId NullableInt32 `json:"location_id,omitempty"`
+	// Saved tracking location label, or null for country-level prompts
+	LocationLabel NullableString `json:"location_label,omitempty"`
+	// Saved tracking location kind (city, neighborhood or point), or null for country-level prompts
+	LocationKind NullableString `json:"location_kind,omitempty"`
 	// Search intent: informational, navigational, commercial or transactional. Null until the prompt is classified
 	PromptType NullableString `json:"prompt_type"`
 	// Brand focus: brand, brand_other or non_brand. Null until the prompt is classified
 	BrandKind NullableString `json:"brand_kind"`
 	// Null until the prompt has run
 	LastExecutedAt NullableTime `json:"last_executed_at"`
-	// Whether scheduled runs include this prompt. False when its project is paused or beyond the plan's project limit, or when the prompt is beyond the plan's prompt limit (the oldest prompts up to the limit run)
+	// Whether scheduled runs include this prompt. False when its project is paused or beyond the plan's project limit, when the prompt is beyond the plan's prompt limit (the oldest prompts up to the limit run), or while a located prompt is waiting for location tracking rollout
 	Tracked bool `json:"tracked"`
-	// Why tracked is false: pitch_project, paused, project_limit or prompt_limit. Null when tracked
+	// Why tracked is false: pitch_project, paused, project_limit, prompt_limit or location_pending. Null when tracked
 	UntrackedReason NullableString `json:"untracked_reason"`
 	// Opens this prompt in the app. The link names its project, so it opens there for any user with access to that project
 	AppUrl string `json:"app_url"`
@@ -252,6 +259,174 @@ func (o *PromptRecord) SetLanguageCode(v string) {
 	o.LanguageCode.Set(&v)
 }
 
+// GetLocation returns the Location field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PromptRecord) GetLocation() TrackingLocation {
+	if o == nil || IsNil(o.Location.Get()) {
+		var ret TrackingLocation
+		return ret
+	}
+	return *o.Location.Get()
+}
+
+// GetLocationOk returns a tuple with the Location field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PromptRecord) GetLocationOk() (*TrackingLocation, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Location.Get(), o.Location.IsSet()
+}
+
+// HasLocation returns a boolean if a field has been set.
+func (o *PromptRecord) HasLocation() bool {
+	if o != nil && o.Location.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocation gets a reference to the given NullableTrackingLocation and assigns it to the Location field.
+func (o *PromptRecord) SetLocation(v TrackingLocation) {
+	o.Location.Set(&v)
+}
+// SetLocationNil sets the value for Location to be an explicit nil
+func (o *PromptRecord) SetLocationNil() {
+	o.Location.Set(nil)
+}
+
+// UnsetLocation ensures that no value is present for Location, not even an explicit nil
+func (o *PromptRecord) UnsetLocation() {
+	o.Location.Unset()
+}
+
+// GetLocationId returns the LocationId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PromptRecord) GetLocationId() int32 {
+	if o == nil || IsNil(o.LocationId.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.LocationId.Get()
+}
+
+// GetLocationIdOk returns a tuple with the LocationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PromptRecord) GetLocationIdOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LocationId.Get(), o.LocationId.IsSet()
+}
+
+// HasLocationId returns a boolean if a field has been set.
+func (o *PromptRecord) HasLocationId() bool {
+	if o != nil && o.LocationId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationId gets a reference to the given NullableInt32 and assigns it to the LocationId field.
+func (o *PromptRecord) SetLocationId(v int32) {
+	o.LocationId.Set(&v)
+}
+// SetLocationIdNil sets the value for LocationId to be an explicit nil
+func (o *PromptRecord) SetLocationIdNil() {
+	o.LocationId.Set(nil)
+}
+
+// UnsetLocationId ensures that no value is present for LocationId, not even an explicit nil
+func (o *PromptRecord) UnsetLocationId() {
+	o.LocationId.Unset()
+}
+
+// GetLocationLabel returns the LocationLabel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PromptRecord) GetLocationLabel() string {
+	if o == nil || IsNil(o.LocationLabel.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LocationLabel.Get()
+}
+
+// GetLocationLabelOk returns a tuple with the LocationLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PromptRecord) GetLocationLabelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LocationLabel.Get(), o.LocationLabel.IsSet()
+}
+
+// HasLocationLabel returns a boolean if a field has been set.
+func (o *PromptRecord) HasLocationLabel() bool {
+	if o != nil && o.LocationLabel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationLabel gets a reference to the given NullableString and assigns it to the LocationLabel field.
+func (o *PromptRecord) SetLocationLabel(v string) {
+	o.LocationLabel.Set(&v)
+}
+// SetLocationLabelNil sets the value for LocationLabel to be an explicit nil
+func (o *PromptRecord) SetLocationLabelNil() {
+	o.LocationLabel.Set(nil)
+}
+
+// UnsetLocationLabel ensures that no value is present for LocationLabel, not even an explicit nil
+func (o *PromptRecord) UnsetLocationLabel() {
+	o.LocationLabel.Unset()
+}
+
+// GetLocationKind returns the LocationKind field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PromptRecord) GetLocationKind() string {
+	if o == nil || IsNil(o.LocationKind.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LocationKind.Get()
+}
+
+// GetLocationKindOk returns a tuple with the LocationKind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PromptRecord) GetLocationKindOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LocationKind.Get(), o.LocationKind.IsSet()
+}
+
+// HasLocationKind returns a boolean if a field has been set.
+func (o *PromptRecord) HasLocationKind() bool {
+	if o != nil && o.LocationKind.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationKind gets a reference to the given NullableString and assigns it to the LocationKind field.
+func (o *PromptRecord) SetLocationKind(v string) {
+	o.LocationKind.Set(&v)
+}
+// SetLocationKindNil sets the value for LocationKind to be an explicit nil
+func (o *PromptRecord) SetLocationKindNil() {
+	o.LocationKind.Set(nil)
+}
+
+// UnsetLocationKind ensures that no value is present for LocationKind, not even an explicit nil
+func (o *PromptRecord) UnsetLocationKind() {
+	o.LocationKind.Unset()
+}
+
 // GetPromptType returns the PromptType field value
 // If the value is explicit nil, the zero value for string will be returned
 func (o *PromptRecord) GetPromptType() string {
@@ -421,6 +596,18 @@ func (o PromptRecord) ToMap() (map[string]interface{}, error) {
 	toSerialize["tags"] = o.Tags
 	toSerialize["country_code"] = o.CountryCode.Get()
 	toSerialize["language_code"] = o.LanguageCode.Get()
+	if o.Location.IsSet() {
+		toSerialize["location"] = o.Location.Get()
+	}
+	if o.LocationId.IsSet() {
+		toSerialize["location_id"] = o.LocationId.Get()
+	}
+	if o.LocationLabel.IsSet() {
+		toSerialize["location_label"] = o.LocationLabel.Get()
+	}
+	if o.LocationKind.IsSet() {
+		toSerialize["location_kind"] = o.LocationKind.Get()
+	}
 	toSerialize["prompt_type"] = o.PromptType.Get()
 	toSerialize["brand_kind"] = o.BrandKind.Get()
 	toSerialize["last_executed_at"] = o.LastExecutedAt.Get()

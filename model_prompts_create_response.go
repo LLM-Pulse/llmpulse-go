@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -25,7 +25,7 @@ type PromptsCreateResponse struct {
 	Created *int32 `json:"created,omitempty"`
 	Skipped *int32 `json:"skipped,omitempty"`
 	TotalAfter *int32 `json:"total_after,omitempty"`
-	PromptsAvailable *int32 `json:"prompts_available,omitempty"`
+	PromptsAvailable NullableInt32 `json:"prompts_available,omitempty"`
 	// Whether scheduled runs include the project the prompts were added to. False when it is paused or beyond the plan's project limit, so the new prompts do not run until that changes
 	Tracked *bool `json:"tracked,omitempty"`
 	// Why tracked is false: pitch_project, paused or project_limit. Null when tracked
@@ -183,36 +183,46 @@ func (o *PromptsCreateResponse) SetTotalAfter(v int32) {
 	o.TotalAfter = &v
 }
 
-// GetPromptsAvailable returns the PromptsAvailable field value if set, zero value otherwise.
+// GetPromptsAvailable returns the PromptsAvailable field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PromptsCreateResponse) GetPromptsAvailable() int32 {
-	if o == nil || IsNil(o.PromptsAvailable) {
+	if o == nil || IsNil(o.PromptsAvailable.Get()) {
 		var ret int32
 		return ret
 	}
-	return *o.PromptsAvailable
+	return *o.PromptsAvailable.Get()
 }
 
 // GetPromptsAvailableOk returns a tuple with the PromptsAvailable field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PromptsCreateResponse) GetPromptsAvailableOk() (*int32, bool) {
-	if o == nil || IsNil(o.PromptsAvailable) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PromptsAvailable, true
+	return o.PromptsAvailable.Get(), o.PromptsAvailable.IsSet()
 }
 
 // HasPromptsAvailable returns a boolean if a field has been set.
 func (o *PromptsCreateResponse) HasPromptsAvailable() bool {
-	if o != nil && !IsNil(o.PromptsAvailable) {
+	if o != nil && o.PromptsAvailable.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPromptsAvailable gets a reference to the given int32 and assigns it to the PromptsAvailable field.
+// SetPromptsAvailable gets a reference to the given NullableInt32 and assigns it to the PromptsAvailable field.
 func (o *PromptsCreateResponse) SetPromptsAvailable(v int32) {
-	o.PromptsAvailable = &v
+	o.PromptsAvailable.Set(&v)
+}
+// SetPromptsAvailableNil sets the value for PromptsAvailable to be an explicit nil
+func (o *PromptsCreateResponse) SetPromptsAvailableNil() {
+	o.PromptsAvailable.Set(nil)
+}
+
+// UnsetPromptsAvailable ensures that no value is present for PromptsAvailable, not even an explicit nil
+func (o *PromptsCreateResponse) UnsetPromptsAvailable() {
+	o.PromptsAvailable.Unset()
 }
 
 // GetTracked returns the Tracked field value if set, zero value otherwise.
@@ -459,8 +469,8 @@ func (o PromptsCreateResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TotalAfter) {
 		toSerialize["total_after"] = o.TotalAfter
 	}
-	if !IsNil(o.PromptsAvailable) {
-		toSerialize["prompts_available"] = o.PromptsAvailable
+	if o.PromptsAvailable.IsSet() {
+		toSerialize["prompts_available"] = o.PromptsAvailable.Get()
 	}
 	if !IsNil(o.Tracked) {
 		toSerialize["tracked"] = o.Tracked

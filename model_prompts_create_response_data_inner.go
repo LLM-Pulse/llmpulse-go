@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -22,6 +22,7 @@ var _ MappedNullable = &PromptsCreateResponseDataInner{}
 type PromptsCreateResponseDataInner struct {
 	Id *int32 `json:"id,omitempty"`
 	RawInput *string `json:"raw_input,omitempty"`
+	LocationId NullableInt32 `json:"location_id,omitempty"`
 	Status *string `json:"status,omitempty"`
 }
 
@@ -106,6 +107,48 @@ func (o *PromptsCreateResponseDataInner) SetRawInput(v string) {
 	o.RawInput = &v
 }
 
+// GetLocationId returns the LocationId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PromptsCreateResponseDataInner) GetLocationId() int32 {
+	if o == nil || IsNil(o.LocationId.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.LocationId.Get()
+}
+
+// GetLocationIdOk returns a tuple with the LocationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PromptsCreateResponseDataInner) GetLocationIdOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LocationId.Get(), o.LocationId.IsSet()
+}
+
+// HasLocationId returns a boolean if a field has been set.
+func (o *PromptsCreateResponseDataInner) HasLocationId() bool {
+	if o != nil && o.LocationId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationId gets a reference to the given NullableInt32 and assigns it to the LocationId field.
+func (o *PromptsCreateResponseDataInner) SetLocationId(v int32) {
+	o.LocationId.Set(&v)
+}
+// SetLocationIdNil sets the value for LocationId to be an explicit nil
+func (o *PromptsCreateResponseDataInner) SetLocationIdNil() {
+	o.LocationId.Set(nil)
+}
+
+// UnsetLocationId ensures that no value is present for LocationId, not even an explicit nil
+func (o *PromptsCreateResponseDataInner) UnsetLocationId() {
+	o.LocationId.Unset()
+}
+
 // GetStatus returns the Status field value if set, zero value otherwise.
 func (o *PromptsCreateResponseDataInner) GetStatus() string {
 	if o == nil || IsNil(o.Status) {
@@ -153,6 +196,9 @@ func (o PromptsCreateResponseDataInner) ToMap() (map[string]interface{}, error) 
 	}
 	if !IsNil(o.RawInput) {
 		toSerialize["raw_input"] = o.RawInput
+	}
+	if o.LocationId.IsSet() {
+		toSerialize["location_id"] = o.LocationId.Get()
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status

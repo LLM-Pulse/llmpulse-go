@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -23,6 +23,8 @@ type AiModelDeclinedAnswersResponseFilters struct {
 	Model *string `json:"model,omitempty"`
 	// Comma-separated country codes
 	CountryCode *string `json:"country_code,omitempty"`
+	// Comma-separated location ids or none
+	LocationId *string `json:"location_id,omitempty"`
 	// Comma-separated language codes
 	LanguageCode *string `json:"language_code,omitempty"`
 	// Comma-separated collection ids
@@ -111,6 +113,38 @@ func (o *AiModelDeclinedAnswersResponseFilters) HasCountryCode() bool {
 // SetCountryCode gets a reference to the given string and assigns it to the CountryCode field.
 func (o *AiModelDeclinedAnswersResponseFilters) SetCountryCode(v string) {
 	o.CountryCode = &v
+}
+
+// GetLocationId returns the LocationId field value if set, zero value otherwise.
+func (o *AiModelDeclinedAnswersResponseFilters) GetLocationId() string {
+	if o == nil || IsNil(o.LocationId) {
+		var ret string
+		return ret
+	}
+	return *o.LocationId
+}
+
+// GetLocationIdOk returns a tuple with the LocationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiModelDeclinedAnswersResponseFilters) GetLocationIdOk() (*string, bool) {
+	if o == nil || IsNil(o.LocationId) {
+		return nil, false
+	}
+	return o.LocationId, true
+}
+
+// HasLocationId returns a boolean if a field has been set.
+func (o *AiModelDeclinedAnswersResponseFilters) HasLocationId() bool {
+	if o != nil && !IsNil(o.LocationId) {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationId gets a reference to the given string and assigns it to the LocationId field.
+func (o *AiModelDeclinedAnswersResponseFilters) SetLocationId(v string) {
+	o.LocationId = &v
 }
 
 // GetLanguageCode returns the LanguageCode field value if set, zero value otherwise.
@@ -256,6 +290,9 @@ func (o AiModelDeclinedAnswersResponseFilters) ToMap() (map[string]interface{}, 
 	}
 	if !IsNil(o.CountryCode) {
 		toSerialize["country_code"] = o.CountryCode
+	}
+	if !IsNil(o.LocationId) {
+		toSerialize["location_id"] = o.LocationId
 	}
 	if !IsNil(o.LanguageCode) {
 		toSerialize["language_code"] = o.LanguageCode

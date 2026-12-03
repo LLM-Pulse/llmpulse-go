@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -28,6 +28,8 @@ type PromptsImportRequestRowsInner struct {
 	CountryCode *string `json:"country_code,omitempty"`
 	// ISO language code or language name (default the project language)
 	LanguageCode *string `json:"language_code,omitempty"`
+	// Optional saved tracking location ID in this project (must match the row's country_code). Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+	LocationId *int32 `json:"location_id,omitempty"`
 	// Tag names for this prompt, created when missing
 	Tags []string `json:"tags,omitempty"`
 }
@@ -140,6 +142,38 @@ func (o *PromptsImportRequestRowsInner) SetLanguageCode(v string) {
 	o.LanguageCode = &v
 }
 
+// GetLocationId returns the LocationId field value if set, zero value otherwise.
+func (o *PromptsImportRequestRowsInner) GetLocationId() int32 {
+	if o == nil || IsNil(o.LocationId) {
+		var ret int32
+		return ret
+	}
+	return *o.LocationId
+}
+
+// GetLocationIdOk returns a tuple with the LocationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PromptsImportRequestRowsInner) GetLocationIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.LocationId) {
+		return nil, false
+	}
+	return o.LocationId, true
+}
+
+// HasLocationId returns a boolean if a field has been set.
+func (o *PromptsImportRequestRowsInner) HasLocationId() bool {
+	if o != nil && !IsNil(o.LocationId) {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationId gets a reference to the given int32 and assigns it to the LocationId field.
+func (o *PromptsImportRequestRowsInner) SetLocationId(v int32) {
+	o.LocationId = &v
+}
+
 // GetTags returns the Tags field value if set, zero value otherwise.
 func (o *PromptsImportRequestRowsInner) GetTags() []string {
 	if o == nil || IsNil(o.Tags) {
@@ -188,6 +222,9 @@ func (o PromptsImportRequestRowsInner) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.LanguageCode) {
 		toSerialize["language_code"] = o.LanguageCode
+	}
+	if !IsNil(o.LocationId) {
+		toSerialize["location_id"] = o.LocationId
 	}
 	if !IsNil(o.Tags) {
 		toSerialize["tags"] = o.Tags

@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Prompt** | Pointer to **int32** | The prompt id filter | [optional] 
 **BrandKind** | Pointer to **string** |  | [optional] 
 **CountryCode** | Pointer to **string** |  | [optional] 
+**LocationId** | Pointer to **string** |  | [optional] 
 **LanguageCode** | Pointer to **string** |  | [optional] 
 **From** | Pointer to **string** | As given | [optional] 
 **To** | Pointer to **string** | As given | [optional] 
@@ -213,6 +214,31 @@ SetCountryCode sets CountryCode field to given value.
 `func (o *CitationIntelligenceFiltersEcho) HasCountryCode() bool`
 
 HasCountryCode returns a boolean if a field has been set.
+
+### GetLocationId
+
+`func (o *CitationIntelligenceFiltersEcho) GetLocationId() string`
+
+GetLocationId returns the LocationId field if non-nil, zero value otherwise.
+
+### GetLocationIdOk
+
+`func (o *CitationIntelligenceFiltersEcho) GetLocationIdOk() (*string, bool)`
+
+GetLocationIdOk returns a tuple with the LocationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocationId
+
+`func (o *CitationIntelligenceFiltersEcho) SetLocationId(v string)`
+
+SetLocationId sets LocationId field to given value.
+
+### HasLocationId
+
+`func (o *CitationIntelligenceFiltersEcho) HasLocationId() bool`
+
+HasLocationId returns a boolean if a field has been set.
 
 ### GetLanguageCode
 

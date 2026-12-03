@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -27,6 +27,8 @@ type FactCheckFindingResponseAllOfFact struct {
 	Topic string `json:"topic"`
 	// active (in use), conflict (waiting for the team to pick a side), off (turned off by the team); a finding's fact may also be superseded or rejected
 	Status string `json:"status"`
+	// The period a fact sheet's figure covers; null for a fact that is simply true now and for every fact read from the website
+	Period NullableString `json:"period,omitempty"`
 	// site or verification: read from the brand's website; customer_choice, customer_edit, manual: set by the brand's team
 	Origin string `json:"origin"`
 	// Set by the brand's team rather than read from the site
@@ -159,6 +161,48 @@ func (o *FactCheckFindingResponseAllOfFact) GetStatusOk() (*string, bool) {
 // SetStatus sets field value
 func (o *FactCheckFindingResponseAllOfFact) SetStatus(v string) {
 	o.Status = v
+}
+
+// GetPeriod returns the Period field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FactCheckFindingResponseAllOfFact) GetPeriod() string {
+	if o == nil || IsNil(o.Period.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Period.Get()
+}
+
+// GetPeriodOk returns a tuple with the Period field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FactCheckFindingResponseAllOfFact) GetPeriodOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Period.Get(), o.Period.IsSet()
+}
+
+// HasPeriod returns a boolean if a field has been set.
+func (o *FactCheckFindingResponseAllOfFact) HasPeriod() bool {
+	if o != nil && o.Period.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPeriod gets a reference to the given NullableString and assigns it to the Period field.
+func (o *FactCheckFindingResponseAllOfFact) SetPeriod(v string) {
+	o.Period.Set(&v)
+}
+// SetPeriodNil sets the value for Period to be an explicit nil
+func (o *FactCheckFindingResponseAllOfFact) SetPeriodNil() {
+	o.Period.Set(nil)
+}
+
+// UnsetPeriod ensures that no value is present for Period, not even an explicit nil
+func (o *FactCheckFindingResponseAllOfFact) UnsetPeriod() {
+	o.Period.Unset()
 }
 
 // GetOrigin returns the Origin field value
@@ -391,6 +435,9 @@ func (o FactCheckFindingResponseAllOfFact) ToMap() (map[string]interface{}, erro
 	toSerialize["statement"] = o.Statement
 	toSerialize["topic"] = o.Topic
 	toSerialize["status"] = o.Status
+	if o.Period.IsSet() {
+		toSerialize["period"] = o.Period.Get()
+	}
 	toSerialize["origin"] = o.Origin
 	toSerialize["team"] = o.Team
 	if o.SourceUrl.IsSet() {

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Created** | Pointer to **int32** |  | [optional] 
 **Skipped** | Pointer to **int32** |  | [optional] 
 **TotalAfter** | Pointer to **int32** |  | [optional] 
-**PromptsAvailable** | Pointer to **int32** |  | [optional] 
+**PromptsAvailable** | Pointer to **NullableInt32** |  | [optional] 
 **Tracked** | Pointer to **bool** | Whether scheduled runs include the project the prompts were added to. False when it is paused or beyond the plan&#39;s project limit, so the new prompts do not run until that changes | [optional] 
 **UntrackedReason** | Pointer to **NullableString** | Why tracked is false: pitch_project, paused or project_limit. Null when tracked | [optional] 
 **Warning** | Pointer to **NullableString** | What to do when tracked is false, or why some first runs wait when first_runs_wait_until is set. Null otherwise | [optional] 
@@ -160,6 +160,16 @@ SetPromptsAvailable sets PromptsAvailable field to given value.
 
 HasPromptsAvailable returns a boolean if a field has been set.
 
+### SetPromptsAvailableNil
+
+`func (o *PromptsCreateResponse) SetPromptsAvailableNil(b bool)`
+
+ SetPromptsAvailableNil sets the value for PromptsAvailable to be an explicit nil
+
+### UnsetPromptsAvailable
+`func (o *PromptsCreateResponse) UnsetPromptsAvailable()`
+
+UnsetPromptsAvailable ensures that no value is present for PromptsAvailable, not even an explicit nil
 ### GetTracked
 
 `func (o *PromptsCreateResponse) GetTracked() bool`

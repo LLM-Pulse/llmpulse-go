@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **CollectionIds** | Pointer to **[]int32** |  | [optional] 
 **Domains** | Pointer to **[]string** |  | [optional] 
 **CountryCode** | Pointer to **NullableString** | Comma-separated country codes | [optional] 
+**LocationId** | Pointer to **NullableString** | The location_id parameter as sent (one id, none, or a comma-separated list) | [optional] 
 **LanguageCode** | Pointer to **NullableString** | Comma-separated language codes | [optional] 
 **Prompt** | Pointer to **NullableInt32** | The prompt id filter | [optional] 
 **PromptType** | Pointer to **NullableString** | Comma-separated prompt types | [optional] 
@@ -263,6 +264,41 @@ HasCountryCode returns a boolean if a field has been set.
 `func (o *MetricsFiltersEcho) UnsetCountryCode()`
 
 UnsetCountryCode ensures that no value is present for CountryCode, not even an explicit nil
+### GetLocationId
+
+`func (o *MetricsFiltersEcho) GetLocationId() string`
+
+GetLocationId returns the LocationId field if non-nil, zero value otherwise.
+
+### GetLocationIdOk
+
+`func (o *MetricsFiltersEcho) GetLocationIdOk() (*string, bool)`
+
+GetLocationIdOk returns a tuple with the LocationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocationId
+
+`func (o *MetricsFiltersEcho) SetLocationId(v string)`
+
+SetLocationId sets LocationId field to given value.
+
+### HasLocationId
+
+`func (o *MetricsFiltersEcho) HasLocationId() bool`
+
+HasLocationId returns a boolean if a field has been set.
+
+### SetLocationIdNil
+
+`func (o *MetricsFiltersEcho) SetLocationIdNil(b bool)`
+
+ SetLocationIdNil sets the value for LocationId to be an explicit nil
+
+### UnsetLocationId
+`func (o *MetricsFiltersEcho) UnsetLocationId()`
+
+UnsetLocationId ensures that no value is present for LocationId, not even an explicit nil
 ### GetLanguageCode
 
 `func (o *MetricsFiltersEcho) GetLanguageCode() string`

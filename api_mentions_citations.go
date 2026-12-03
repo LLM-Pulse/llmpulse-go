@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -38,6 +38,7 @@ type ApiListAllCitationsRequest struct {
 	to *time.Time
 	output *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	promptType *string
 	brandKind *string
@@ -105,6 +106,12 @@ func (r ApiListAllCitationsRequest) Output(output string) ApiListAllCitationsReq
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListAllCitationsRequest) CountryCode(countryCode string) ApiListAllCitationsRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListAllCitationsRequest) LocationId(locationId string) ApiListAllCitationsRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -214,6 +221,9 @@ func (a *MentionsCitationsAPIService) ListAllCitationsExecute(r ApiListAllCitati
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
 	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
+	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
 	}
@@ -294,6 +304,7 @@ type ApiListAllMentionsRequest struct {
 	to *time.Time
 	output *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	promptType *string
 	brandKind *string
@@ -361,6 +372,12 @@ func (r ApiListAllMentionsRequest) Output(output string) ApiListAllMentionsReque
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListAllMentionsRequest) CountryCode(countryCode string) ApiListAllMentionsRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListAllMentionsRequest) LocationId(locationId string) ApiListAllMentionsRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -470,6 +487,9 @@ func (a *MentionsCitationsAPIService) ListAllMentionsExecute(r ApiListAllMention
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
 	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
+	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
 	}
@@ -545,6 +565,7 @@ type ApiListCitationsRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	prompt *int32
 	from *time.Time
@@ -586,6 +607,12 @@ func (r ApiListCitationsRequest) CollectionId(collectionId string) ApiListCitati
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListCitationsRequest) CountryCode(countryCode string) ApiListCitationsRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListCitationsRequest) LocationId(locationId string) ApiListCitationsRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -704,6 +731,9 @@ func (a *MentionsCitationsAPIService) ListCitationsExecute(r ApiListCitationsReq
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
 	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
+	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
 	}
@@ -796,6 +826,7 @@ type ApiListCompetitorCitationsRequest struct {
 	to *time.Time
 	output *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	promptType *string
 	brandKind *string
@@ -863,6 +894,12 @@ func (r ApiListCompetitorCitationsRequest) Output(output string) ApiListCompetit
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListCompetitorCitationsRequest) CountryCode(countryCode string) ApiListCompetitorCitationsRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListCompetitorCitationsRequest) LocationId(locationId string) ApiListCompetitorCitationsRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -972,6 +1009,9 @@ func (a *MentionsCitationsAPIService) ListCompetitorCitationsExecute(r ApiListCo
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
 	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
+	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
 	}
@@ -1052,6 +1092,7 @@ type ApiListCompetitorMentionsRequest struct {
 	to *time.Time
 	output *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	promptType *string
 	brandKind *string
@@ -1119,6 +1160,12 @@ func (r ApiListCompetitorMentionsRequest) Output(output string) ApiListCompetito
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListCompetitorMentionsRequest) CountryCode(countryCode string) ApiListCompetitorMentionsRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListCompetitorMentionsRequest) LocationId(locationId string) ApiListCompetitorMentionsRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -1226,6 +1273,9 @@ func (a *MentionsCitationsAPIService) ListCompetitorMentionsExecute(r ApiListCom
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
 	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
+	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
 	}
@@ -1301,6 +1351,7 @@ type ApiListMentionsRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	prompt *int32
 	from *time.Time
@@ -1342,6 +1393,12 @@ func (r ApiListMentionsRequest) CollectionId(collectionId string) ApiListMention
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListMentionsRequest) CountryCode(countryCode string) ApiListMentionsRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListMentionsRequest) LocationId(locationId string) ApiListMentionsRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -1457,6 +1514,9 @@ func (a *MentionsCitationsAPIService) ListMentionsExecute(r ApiListMentionsReque
 	}
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
+	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
 	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")

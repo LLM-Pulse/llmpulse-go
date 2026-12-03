@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **To** | Pointer to **time.Time** |  | [optional] 
 **Granularity** | Pointer to **string** | day, week or month; day when not given | [optional] 
 **CountryCode** | Pointer to **string** | Comma-separated country codes | [optional] 
+**LocationId** | Pointer to **string** | Comma-separated location ids or none | [optional] 
 **LanguageCode** | Pointer to **string** | Comma-separated language codes | [optional] 
 **CollectionId** | Pointer to **string** | Comma-separated collection ids | [optional] 
 **PromptType** | Pointer to **string** | Comma-separated prompt types | [optional] 
@@ -132,6 +133,31 @@ SetCountryCode sets CountryCode field to given value.
 `func (o *AiModelInsightsFiltersEcho) HasCountryCode() bool`
 
 HasCountryCode returns a boolean if a field has been set.
+
+### GetLocationId
+
+`func (o *AiModelInsightsFiltersEcho) GetLocationId() string`
+
+GetLocationId returns the LocationId field if non-nil, zero value otherwise.
+
+### GetLocationIdOk
+
+`func (o *AiModelInsightsFiltersEcho) GetLocationIdOk() (*string, bool)`
+
+GetLocationIdOk returns a tuple with the LocationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocationId
+
+`func (o *AiModelInsightsFiltersEcho) SetLocationId(v string)`
+
+SetLocationId sets LocationId field to given value.
+
+### HasLocationId
+
+`func (o *AiModelInsightsFiltersEcho) HasLocationId() bool`
+
+HasLocationId returns a boolean if a field has been set.
 
 ### GetLanguageCode
 

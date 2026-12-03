@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -1039,6 +1039,7 @@ type ApiListPromptExecutionsRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	prompt *int32
 	from *time.Time
@@ -1082,6 +1083,12 @@ func (r ApiListPromptExecutionsRequest) CollectionId(collectionId string) ApiLis
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListPromptExecutionsRequest) CountryCode(countryCode string) ApiListPromptExecutionsRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListPromptExecutionsRequest) LocationId(locationId string) ApiListPromptExecutionsRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -1210,6 +1217,9 @@ func (a *PromptsAPIService) ListPromptExecutionsExecute(r ApiListPromptExecution
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
 	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
+	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
 	}
@@ -1303,6 +1313,7 @@ type ApiListPromptsRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	prompt *int32
 	promptType *string
@@ -1343,6 +1354,12 @@ func (r ApiListPromptsRequest) CollectionId(collectionId string) ApiListPromptsR
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListPromptsRequest) CountryCode(countryCode string) ApiListPromptsRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListPromptsRequest) LocationId(locationId string) ApiListPromptsRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -1453,6 +1470,9 @@ func (a *PromptsAPIService) ListPromptsExecute(r ApiListPromptsRequest) (*Prompt
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
 	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
+	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
 	}
@@ -1541,6 +1561,7 @@ type ApiListQueryFanOutsRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	prompt *int32
 	promptType *string
@@ -1605,6 +1626,12 @@ func (r ApiListQueryFanOutsRequest) CollectionId(collectionId string) ApiListQue
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiListQueryFanOutsRequest) CountryCode(countryCode string) ApiListQueryFanOutsRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiListQueryFanOutsRequest) LocationId(locationId string) ApiListQueryFanOutsRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -1742,6 +1769,9 @@ func (a *PromptsAPIService) ListQueryFanOutsExecute(r ApiListQueryFanOutsRequest
 	}
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
+	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
 	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")

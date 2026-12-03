@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -26,6 +26,12 @@ type AnswerRecord struct {
 	Id int32 `json:"id"`
 	PromptId int32 `json:"prompt_id"`
 	PromptText string `json:"prompt_text"`
+	// Saved tracking location ID of this answer's prompt, or null for country-level prompts
+	LocationId NullableInt32 `json:"location_id,omitempty"`
+	// Saved tracking location label of this answer's prompt, or null for country-level prompts
+	LocationLabel NullableString `json:"location_label,omitempty"`
+	// Saved tracking location kind (city, neighborhood or point), or null for country-level prompts
+	LocationKind NullableString `json:"location_kind,omitempty"`
 	Model string `json:"model"`
 	ExecutedAt NullableTime `json:"executed_at"`
 	// Milliseconds our pipeline spent processing the collected answer, rounded to one decimal place
@@ -149,6 +155,132 @@ func (o *AnswerRecord) GetPromptTextOk() (*string, bool) {
 // SetPromptText sets field value
 func (o *AnswerRecord) SetPromptText(v string) {
 	o.PromptText = v
+}
+
+// GetLocationId returns the LocationId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AnswerRecord) GetLocationId() int32 {
+	if o == nil || IsNil(o.LocationId.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.LocationId.Get()
+}
+
+// GetLocationIdOk returns a tuple with the LocationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AnswerRecord) GetLocationIdOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LocationId.Get(), o.LocationId.IsSet()
+}
+
+// HasLocationId returns a boolean if a field has been set.
+func (o *AnswerRecord) HasLocationId() bool {
+	if o != nil && o.LocationId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationId gets a reference to the given NullableInt32 and assigns it to the LocationId field.
+func (o *AnswerRecord) SetLocationId(v int32) {
+	o.LocationId.Set(&v)
+}
+// SetLocationIdNil sets the value for LocationId to be an explicit nil
+func (o *AnswerRecord) SetLocationIdNil() {
+	o.LocationId.Set(nil)
+}
+
+// UnsetLocationId ensures that no value is present for LocationId, not even an explicit nil
+func (o *AnswerRecord) UnsetLocationId() {
+	o.LocationId.Unset()
+}
+
+// GetLocationLabel returns the LocationLabel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AnswerRecord) GetLocationLabel() string {
+	if o == nil || IsNil(o.LocationLabel.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LocationLabel.Get()
+}
+
+// GetLocationLabelOk returns a tuple with the LocationLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AnswerRecord) GetLocationLabelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LocationLabel.Get(), o.LocationLabel.IsSet()
+}
+
+// HasLocationLabel returns a boolean if a field has been set.
+func (o *AnswerRecord) HasLocationLabel() bool {
+	if o != nil && o.LocationLabel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationLabel gets a reference to the given NullableString and assigns it to the LocationLabel field.
+func (o *AnswerRecord) SetLocationLabel(v string) {
+	o.LocationLabel.Set(&v)
+}
+// SetLocationLabelNil sets the value for LocationLabel to be an explicit nil
+func (o *AnswerRecord) SetLocationLabelNil() {
+	o.LocationLabel.Set(nil)
+}
+
+// UnsetLocationLabel ensures that no value is present for LocationLabel, not even an explicit nil
+func (o *AnswerRecord) UnsetLocationLabel() {
+	o.LocationLabel.Unset()
+}
+
+// GetLocationKind returns the LocationKind field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AnswerRecord) GetLocationKind() string {
+	if o == nil || IsNil(o.LocationKind.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LocationKind.Get()
+}
+
+// GetLocationKindOk returns a tuple with the LocationKind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AnswerRecord) GetLocationKindOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LocationKind.Get(), o.LocationKind.IsSet()
+}
+
+// HasLocationKind returns a boolean if a field has been set.
+func (o *AnswerRecord) HasLocationKind() bool {
+	if o != nil && o.LocationKind.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationKind gets a reference to the given NullableString and assigns it to the LocationKind field.
+func (o *AnswerRecord) SetLocationKind(v string) {
+	o.LocationKind.Set(&v)
+}
+// SetLocationKindNil sets the value for LocationKind to be an explicit nil
+func (o *AnswerRecord) SetLocationKindNil() {
+	o.LocationKind.Set(nil)
+}
+
+// UnsetLocationKind ensures that no value is present for LocationKind, not even an explicit nil
+func (o *AnswerRecord) UnsetLocationKind() {
+	o.LocationKind.Unset()
 }
 
 // GetModel returns the Model field value
@@ -496,6 +628,15 @@ func (o AnswerRecord) ToMap() (map[string]interface{}, error) {
 	toSerialize["id"] = o.Id
 	toSerialize["prompt_id"] = o.PromptId
 	toSerialize["prompt_text"] = o.PromptText
+	if o.LocationId.IsSet() {
+		toSerialize["location_id"] = o.LocationId.Get()
+	}
+	if o.LocationLabel.IsSet() {
+		toSerialize["location_label"] = o.LocationLabel.Get()
+	}
+	if o.LocationKind.IsSet() {
+		toSerialize["location_kind"] = o.LocationKind.Get()
+	}
 	toSerialize["model"] = o.Model
 	toSerialize["executed_at"] = o.ExecutedAt.Get()
 	toSerialize["duration_ms"] = o.DurationMs.Get()

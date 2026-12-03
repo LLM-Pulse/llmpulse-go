@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -22,6 +22,7 @@ var _ MappedNullable = &AnswerDetailsLocale{}
 type AnswerDetailsLocale struct {
 	CountryCode NullableString `json:"country_code,omitempty"`
 	LanguageCode NullableString `json:"language_code,omitempty"`
+	Location NullableTrackingLocation `json:"location,omitempty"`
 }
 
 // NewAnswerDetailsLocale instantiates a new AnswerDetailsLocale object
@@ -125,6 +126,48 @@ func (o *AnswerDetailsLocale) UnsetLanguageCode() {
 	o.LanguageCode.Unset()
 }
 
+// GetLocation returns the Location field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AnswerDetailsLocale) GetLocation() TrackingLocation {
+	if o == nil || IsNil(o.Location.Get()) {
+		var ret TrackingLocation
+		return ret
+	}
+	return *o.Location.Get()
+}
+
+// GetLocationOk returns a tuple with the Location field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AnswerDetailsLocale) GetLocationOk() (*TrackingLocation, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Location.Get(), o.Location.IsSet()
+}
+
+// HasLocation returns a boolean if a field has been set.
+func (o *AnswerDetailsLocale) HasLocation() bool {
+	if o != nil && o.Location.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocation gets a reference to the given NullableTrackingLocation and assigns it to the Location field.
+func (o *AnswerDetailsLocale) SetLocation(v TrackingLocation) {
+	o.Location.Set(&v)
+}
+// SetLocationNil sets the value for Location to be an explicit nil
+func (o *AnswerDetailsLocale) SetLocationNil() {
+	o.Location.Set(nil)
+}
+
+// UnsetLocation ensures that no value is present for Location, not even an explicit nil
+func (o *AnswerDetailsLocale) UnsetLocation() {
+	o.Location.Unset()
+}
+
 func (o AnswerDetailsLocale) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -140,6 +183,9 @@ func (o AnswerDetailsLocale) ToMap() (map[string]interface{}, error) {
 	}
 	if o.LanguageCode.IsSet() {
 		toSerialize["language_code"] = o.LanguageCode.Get()
+	}
+	if o.Location.IsSet() {
+		toSerialize["location"] = o.Location.Get()
 	}
 	return toSerialize, nil
 }

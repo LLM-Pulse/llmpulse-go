@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -23,6 +23,7 @@ type UrlListFilters struct {
 	Model *string `json:"model,omitempty"`
 	CollectionId *string `json:"collection_id,omitempty"`
 	CountryCode *string `json:"country_code,omitempty"`
+	LocationId *string `json:"location_id,omitempty"`
 	LanguageCode *string `json:"language_code,omitempty"`
 	Prompt *int32 `json:"prompt,omitempty"`
 	BrandKind *string `json:"brand_kind,omitempty"`
@@ -141,6 +142,38 @@ func (o *UrlListFilters) HasCountryCode() bool {
 // SetCountryCode gets a reference to the given string and assigns it to the CountryCode field.
 func (o *UrlListFilters) SetCountryCode(v string) {
 	o.CountryCode = &v
+}
+
+// GetLocationId returns the LocationId field value if set, zero value otherwise.
+func (o *UrlListFilters) GetLocationId() string {
+	if o == nil || IsNil(o.LocationId) {
+		var ret string
+		return ret
+	}
+	return *o.LocationId
+}
+
+// GetLocationIdOk returns a tuple with the LocationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UrlListFilters) GetLocationIdOk() (*string, bool) {
+	if o == nil || IsNil(o.LocationId) {
+		return nil, false
+	}
+	return o.LocationId, true
+}
+
+// HasLocationId returns a boolean if a field has been set.
+func (o *UrlListFilters) HasLocationId() bool {
+	if o != nil && !IsNil(o.LocationId) {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationId gets a reference to the given string and assigns it to the LocationId field.
+func (o *UrlListFilters) SetLocationId(v string) {
+	o.LocationId = &v
 }
 
 // GetLanguageCode returns the LanguageCode field value if set, zero value otherwise.
@@ -321,6 +354,9 @@ func (o UrlListFilters) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.CountryCode) {
 		toSerialize["country_code"] = o.CountryCode
+	}
+	if !IsNil(o.LocationId) {
+		toSerialize["location_id"] = o.LocationId
 	}
 	if !IsNil(o.LanguageCode) {
 		toSerialize["language_code"] = o.LanguageCode

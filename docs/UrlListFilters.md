@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Model** | Pointer to **string** |  | [optional] 
 **CollectionId** | Pointer to **string** |  | [optional] 
 **CountryCode** | Pointer to **string** |  | [optional] 
+**LocationId** | Pointer to **string** |  | [optional] 
 **LanguageCode** | Pointer to **string** |  | [optional] 
 **Prompt** | Pointer to **int32** |  | [optional] 
 **BrandKind** | Pointer to **string** |  | [optional] 
@@ -106,6 +107,31 @@ SetCountryCode sets CountryCode field to given value.
 `func (o *UrlListFilters) HasCountryCode() bool`
 
 HasCountryCode returns a boolean if a field has been set.
+
+### GetLocationId
+
+`func (o *UrlListFilters) GetLocationId() string`
+
+GetLocationId returns the LocationId field if non-nil, zero value otherwise.
+
+### GetLocationIdOk
+
+`func (o *UrlListFilters) GetLocationIdOk() (*string, bool)`
+
+GetLocationIdOk returns a tuple with the LocationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocationId
+
+`func (o *UrlListFilters) SetLocationId(v string)`
+
+SetLocationId sets LocationId field to given value.
+
+### HasLocationId
+
+`func (o *UrlListFilters) HasLocationId() bool`
+
+HasLocationId returns a boolean if a field has been set.
 
 ### GetLanguageCode
 

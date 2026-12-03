@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Statement** | **string** |  | 
 **Topic** | **string** |  | 
 **Status** | **string** | active (in use), conflict (waiting for the team to pick a side), off (turned off by the team); a finding&#39;s fact may also be superseded or rejected | 
+**Period** | Pointer to **NullableString** | The period a fact sheet&#39;s figure covers, such as 9M 2026 or FY 2025; null for a fact that is simply true now and for every fact read from the website | [optional] 
 **Origin** | **string** | site or verification: read from the brand&#39;s website; customer_choice, customer_edit, manual: set by the brand&#39;s team | 
 **Team** | **bool** | Set by the brand&#39;s team rather than read from the site | 
 **SourceUrl** | Pointer to **NullableString** |  | [optional] 
@@ -114,6 +115,41 @@ and a boolean to check if the value has been set.
 SetStatus sets Status field to given value.
 
 
+### GetPeriod
+
+`func (o *FactCheckFact) GetPeriod() string`
+
+GetPeriod returns the Period field if non-nil, zero value otherwise.
+
+### GetPeriodOk
+
+`func (o *FactCheckFact) GetPeriodOk() (*string, bool)`
+
+GetPeriodOk returns a tuple with the Period field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPeriod
+
+`func (o *FactCheckFact) SetPeriod(v string)`
+
+SetPeriod sets Period field to given value.
+
+### HasPeriod
+
+`func (o *FactCheckFact) HasPeriod() bool`
+
+HasPeriod returns a boolean if a field has been set.
+
+### SetPeriodNil
+
+`func (o *FactCheckFact) SetPeriodNil(b bool)`
+
+ SetPeriodNil sets the value for Period to be an explicit nil
+
+### UnsetPeriod
+`func (o *FactCheckFact) UnsetPeriod()`
+
+UnsetPeriod ensures that no value is present for Period, not even an explicit nil
 ### GetOrigin
 
 `func (o *FactCheckFact) GetOrigin() string`

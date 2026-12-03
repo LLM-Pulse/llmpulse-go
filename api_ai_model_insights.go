@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -34,6 +34,7 @@ type ApiGetAiModelInsightsSummaryRequest struct {
 	granularity *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	promptType *string
 	brandKind *string
@@ -77,6 +78,12 @@ func (r ApiGetAiModelInsightsSummaryRequest) CollectionId(collectionId string) A
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiGetAiModelInsightsSummaryRequest) CountryCode(countryCode string) ApiGetAiModelInsightsSummaryRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiGetAiModelInsightsSummaryRequest) LocationId(locationId string) ApiGetAiModelInsightsSummaryRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -166,6 +173,9 @@ func (a *AIModelInsightsAPIService) GetAiModelInsightsSummaryExecute(r ApiGetAiM
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
 	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
+	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
 	}
@@ -242,6 +252,7 @@ type ApiGetAiModelPositionDistributionRequest struct {
 	granularity *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	promptType *string
 	brandKind *string
@@ -287,6 +298,12 @@ func (r ApiGetAiModelPositionDistributionRequest) CollectionId(collectionId stri
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiGetAiModelPositionDistributionRequest) CountryCode(countryCode string) ApiGetAiModelPositionDistributionRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiGetAiModelPositionDistributionRequest) LocationId(locationId string) ApiGetAiModelPositionDistributionRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -385,6 +402,9 @@ func (a *AIModelInsightsAPIService) GetAiModelPositionDistributionExecute(r ApiG
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
 	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
+	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
 	}
@@ -467,6 +487,7 @@ type ApiGetAiOverviewResultsRequest struct {
 	granularity *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	promptType *string
 	brandKind *string
@@ -511,6 +532,12 @@ func (r ApiGetAiOverviewResultsRequest) CollectionId(collectionId string) ApiGet
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiGetAiOverviewResultsRequest) CountryCode(countryCode string) ApiGetAiOverviewResultsRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiGetAiOverviewResultsRequest) LocationId(locationId string) ApiGetAiOverviewResultsRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -602,6 +629,9 @@ func (a *AIModelInsightsAPIService) GetAiOverviewResultsExecute(r ApiGetAiOvervi
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
 	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
+	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")
 	}
@@ -689,6 +719,7 @@ type ApiGetDeclinedAnswersRequest struct {
 	model *string
 	collectionId *string
 	countryCode *string
+	locationId *string
 	languageCode *string
 	promptType *string
 	brandKind *string
@@ -734,6 +765,12 @@ func (r ApiGetDeclinedAnswersRequest) CollectionId(collectionId string) ApiGetDe
 // One ISO country code or a comma-separated list (e.g. US,GB,DE)
 func (r ApiGetDeclinedAnswersRequest) CountryCode(countryCode string) ApiGetDeclinedAnswersRequest {
 	r.countryCode = &countryCode
+	return r
+}
+
+// Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts.
+func (r ApiGetDeclinedAnswersRequest) LocationId(locationId string) ApiGetDeclinedAnswersRequest {
+	r.locationId = &locationId
 	return r
 }
 
@@ -826,6 +863,9 @@ func (a *AIModelInsightsAPIService) GetDeclinedAnswersExecute(r ApiGetDeclinedAn
 	}
 	if r.countryCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "country_code", r.countryCode, "form", "")
+	}
+	if r.locationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location_id", r.locationId, "form", "")
 	}
 	if r.languageCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language_code", r.languageCode, "form", "")

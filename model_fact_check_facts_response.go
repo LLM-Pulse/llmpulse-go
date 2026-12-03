@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -26,10 +26,11 @@ type FactCheckFactsResponse struct {
 	ProjectId int32 `json:"project_id"`
 	// Fact Check is on for the project. When false data is empty.
 	Enabled bool `json:"enabled"`
+	FactSheet NullableFactCheckSheetRef `json:"fact_sheet,omitempty"`
 	Filters *FactCheckFactsResponseFilters `json:"filters,omitempty"`
 	// The most facts that can be active at once
 	MaxFacts *int32 `json:"max_facts,omitempty"`
-	// idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off
+	// idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off and for a fact sheet
 	FactsStatus NullableString `json:"facts_status,omitempty"`
 	FactsRefreshedAt NullableTime `json:"facts_refreshed_at,omitempty"`
 	Total int32 `json:"total"`
@@ -106,6 +107,48 @@ func (o *FactCheckFactsResponse) GetEnabledOk() (*bool, bool) {
 // SetEnabled sets field value
 func (o *FactCheckFactsResponse) SetEnabled(v bool) {
 	o.Enabled = v
+}
+
+// GetFactSheet returns the FactSheet field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FactCheckFactsResponse) GetFactSheet() FactCheckSheetRef {
+	if o == nil || IsNil(o.FactSheet.Get()) {
+		var ret FactCheckSheetRef
+		return ret
+	}
+	return *o.FactSheet.Get()
+}
+
+// GetFactSheetOk returns a tuple with the FactSheet field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FactCheckFactsResponse) GetFactSheetOk() (*FactCheckSheetRef, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FactSheet.Get(), o.FactSheet.IsSet()
+}
+
+// HasFactSheet returns a boolean if a field has been set.
+func (o *FactCheckFactsResponse) HasFactSheet() bool {
+	if o != nil && o.FactSheet.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFactSheet gets a reference to the given NullableFactCheckSheetRef and assigns it to the FactSheet field.
+func (o *FactCheckFactsResponse) SetFactSheet(v FactCheckSheetRef) {
+	o.FactSheet.Set(&v)
+}
+// SetFactSheetNil sets the value for FactSheet to be an explicit nil
+func (o *FactCheckFactsResponse) SetFactSheetNil() {
+	o.FactSheet.Set(nil)
+}
+
+// UnsetFactSheet ensures that no value is present for FactSheet, not even an explicit nil
+func (o *FactCheckFactsResponse) UnsetFactSheet() {
+	o.FactSheet.Unset()
 }
 
 // GetFilters returns the Filters field value if set, zero value otherwise.
@@ -348,6 +391,9 @@ func (o FactCheckFactsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["project_id"] = o.ProjectId
 	toSerialize["enabled"] = o.Enabled
+	if o.FactSheet.IsSet() {
+		toSerialize["fact_sheet"] = o.FactSheet.Get()
+	}
 	if !IsNil(o.Filters) {
 		toSerialize["filters"] = o.Filters
 	}

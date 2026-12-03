@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.110.0
+API version: 1.112.1
 Contact: info@llmpulse.ai
 */
 
@@ -18,7 +18,7 @@ import (
 // checks if the FactCheckSummaryResponseFirstCheck type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &FactCheckSummaryResponseFirstCheck{}
 
-// FactCheckSummaryResponseFirstCheck Answers checked so far out of every answer queued, project-wide
+// FactCheckSummaryResponseFirstCheck Answers checked so far out of every answer queued, project-wide (the fact sheet's alone with fact_sheet_id)
 type FactCheckSummaryResponseFirstCheck struct {
 	Checked *int32 `json:"checked,omitempty"`
 	Total *int32 `json:"total,omitempty"`

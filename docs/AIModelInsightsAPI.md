@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## GetAiModelInsightsSummary
 
-> AiModelInsightsSummaryResponse GetAiModelInsightsSummary(ctx).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).CollectionId(collectionId).CountryCode(countryCode).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Competitors(competitors).Execute()
+> AiModelInsightsSummaryResponse GetAiModelInsightsSummary(ctx).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).CollectionId(collectionId).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Competitors(competitors).Execute()
 
 AI Model Insights summary
 
@@ -40,6 +40,7 @@ func main() {
 	granularity := "granularity_example" // string |  (optional)
 	collectionId := "12,34" // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
 	countryCode := "countryCode_example" // string | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+	locationId := "812,none" // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
 	languageCode := "languageCode_example" // string | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
 	promptType := "promptType_example" // string | One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
 	brandKind := "brandKind_example" // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -47,7 +48,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AIModelInsightsAPI.GetAiModelInsightsSummary(context.Background()).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).CollectionId(collectionId).CountryCode(countryCode).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Competitors(competitors).Execute()
+	resp, r, err := apiClient.AIModelInsightsAPI.GetAiModelInsightsSummary(context.Background()).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).CollectionId(collectionId).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Competitors(competitors).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AIModelInsightsAPI.GetAiModelInsightsSummary``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -75,6 +76,7 @@ Name | Type | Description  | Notes
  **granularity** | **string** |  | 
  **collectionId** | **string** | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | 
  **countryCode** | **string** | One ISO country code or a comma-separated list (e.g. US,GB,DE) | 
+ **locationId** | **string** | Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | 
  **languageCode** | **string** | One ISO language code or a comma-separated list (e.g. en,es,de) | 
  **promptType** | **string** | One prompt type or a comma-separated list: informational, navigational, commercial, transactional | 
  **brandKind** | **string** | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | 
@@ -100,7 +102,7 @@ Name | Type | Description  | Notes
 
 ## GetAiModelPositionDistribution
 
-> AiModelPositionDistributionResponse GetAiModelPositionDistribution(ctx).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).CollectionId(collectionId).CountryCode(countryCode).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Model(model).Brand1(brand1).Brand2(brand2).Execute()
+> AiModelPositionDistributionResponse GetAiModelPositionDistribution(ctx).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).CollectionId(collectionId).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Model(model).Brand1(brand1).Brand2(brand2).Execute()
 
 Position distribution comparison
 
@@ -125,6 +127,7 @@ func main() {
 	granularity := "granularity_example" // string |  (optional)
 	collectionId := "12,34" // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
 	countryCode := "countryCode_example" // string | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+	locationId := "812,none" // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
 	languageCode := "languageCode_example" // string | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
 	promptType := "promptType_example" // string | One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
 	brandKind := "brandKind_example" // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -134,7 +137,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AIModelInsightsAPI.GetAiModelPositionDistribution(context.Background()).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).CollectionId(collectionId).CountryCode(countryCode).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Model(model).Brand1(brand1).Brand2(brand2).Execute()
+	resp, r, err := apiClient.AIModelInsightsAPI.GetAiModelPositionDistribution(context.Background()).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).CollectionId(collectionId).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Model(model).Brand1(brand1).Brand2(brand2).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AIModelInsightsAPI.GetAiModelPositionDistribution``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -162,6 +165,7 @@ Name | Type | Description  | Notes
  **granularity** | **string** |  | 
  **collectionId** | **string** | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | 
  **countryCode** | **string** | One ISO country code or a comma-separated list (e.g. US,GB,DE) | 
+ **locationId** | **string** | Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | 
  **languageCode** | **string** | One ISO language code or a comma-separated list (e.g. en,es,de) | 
  **promptType** | **string** | One prompt type or a comma-separated list: informational, navigational, commercial, transactional | 
  **brandKind** | **string** | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | 
@@ -189,7 +193,7 @@ Name | Type | Description  | Notes
 
 ## GetAiOverviewResults
 
-> AiOverviewResultsResponse GetAiOverviewResults(ctx).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).CollectionId(collectionId).CountryCode(countryCode).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Page(page).PerPage(perPage).Execute()
+> AiOverviewResultsResponse GetAiOverviewResults(ctx).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).CollectionId(collectionId).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Page(page).PerPage(perPage).Execute()
 
 Google AI Overview result availability
 
@@ -214,6 +218,7 @@ func main() {
 	granularity := "granularity_example" // string |  (optional)
 	collectionId := "12,34" // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
 	countryCode := "countryCode_example" // string | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+	locationId := "812,none" // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
 	languageCode := "languageCode_example" // string | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
 	promptType := "promptType_example" // string | One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
 	brandKind := "brandKind_example" // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -222,7 +227,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AIModelInsightsAPI.GetAiOverviewResults(context.Background()).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).CollectionId(collectionId).CountryCode(countryCode).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Page(page).PerPage(perPage).Execute()
+	resp, r, err := apiClient.AIModelInsightsAPI.GetAiOverviewResults(context.Background()).ProjectId(projectId).Range_(range_).From(from).To(to).Granularity(granularity).CollectionId(collectionId).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Page(page).PerPage(perPage).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AIModelInsightsAPI.GetAiOverviewResults``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -250,6 +255,7 @@ Name | Type | Description  | Notes
  **granularity** | **string** |  | 
  **collectionId** | **string** | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | 
  **countryCode** | **string** | One ISO country code or a comma-separated list (e.g. US,GB,DE) | 
+ **locationId** | **string** | Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | 
  **languageCode** | **string** | One ISO language code or a comma-separated list (e.g. en,es,de) | 
  **promptType** | **string** | One prompt type or a comma-separated list: informational, navigational, commercial, transactional | 
  **brandKind** | **string** | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | 
@@ -276,7 +282,7 @@ Name | Type | Description  | Notes
 
 ## GetDeclinedAnswers
 
-> AiModelDeclinedAnswersResponse GetDeclinedAnswers(ctx).ProjectId(projectId).Range_(range_).From(from).To(to).Model(model).CollectionId(collectionId).CountryCode(countryCode).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Page(page).PerPage(perPage).Execute()
+> AiModelDeclinedAnswersResponse GetDeclinedAnswers(ctx).ProjectId(projectId).Range_(range_).From(from).To(to).Model(model).CollectionId(collectionId).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Page(page).PerPage(perPage).Execute()
 
 Declined answers (decline rate)
 
@@ -303,6 +309,7 @@ func main() {
 	model := "model_example" // string | The model whose declines to read, whether or not it is enabled for the API key's user. Default: gemini. Any other model returns 422 ERR_INVALID_PARAM (invalid model). (optional)
 	collectionId := "12,34" // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
 	countryCode := "countryCode_example" // string | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+	locationId := "812,none" // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
 	languageCode := "languageCode_example" // string | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
 	promptType := "promptType_example" // string | One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
 	brandKind := "brandKind_example" // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -311,7 +318,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AIModelInsightsAPI.GetDeclinedAnswers(context.Background()).ProjectId(projectId).Range_(range_).From(from).To(to).Model(model).CollectionId(collectionId).CountryCode(countryCode).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Page(page).PerPage(perPage).Execute()
+	resp, r, err := apiClient.AIModelInsightsAPI.GetDeclinedAnswers(context.Background()).ProjectId(projectId).Range_(range_).From(from).To(to).Model(model).CollectionId(collectionId).CountryCode(countryCode).LocationId(locationId).LanguageCode(languageCode).PromptType(promptType).BrandKind(brandKind).Page(page).PerPage(perPage).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AIModelInsightsAPI.GetDeclinedAnswers``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -339,6 +346,7 @@ Name | Type | Description  | Notes
  **model** | **string** | The model whose declines to read, whether or not it is enabled for the API key&#39;s user. Default: gemini. Any other model returns 422 ERR_INVALID_PARAM (invalid model). | 
  **collectionId** | **string** | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | 
  **countryCode** | **string** | One ISO country code or a comma-separated list (e.g. US,GB,DE) | 
+ **locationId** | **string** | Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | 
  **languageCode** | **string** | One ISO language code or a comma-separated list (e.g. en,es,de) | 
  **promptType** | **string** | One prompt type or a comma-separated list: informational, navigational, commercial, transactional | 
  **brandKind** | **string** | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | 
