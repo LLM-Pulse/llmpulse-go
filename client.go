@@ -3,7 +3,7 @@ LLM Pulse API
 
 REST API client for LLM Pulse AI visibility analytics.
 
-API version: 1.109.1
+API version: 1.110.0
 Contact: info@llmpulse.ai
 */
 
@@ -42,7 +42,7 @@ var (
 	queryDescape    = strings.NewReplacer( "%5B", "[", "%5D", "]" )
 )
 
-// APIClient manages communication with the LLM Pulse API API v1.109.1
+// APIClient manages communication with the LLM Pulse API API v1.110.0
 // In most cases there should be only one, shared, APIClient.
 type APIClient struct {
 	cfg    *Configuration
@@ -69,6 +69,8 @@ type APIClient struct {
 	CompetitorsAPI *CompetitorsAPIService
 
 	CustomReportsAPI *CustomReportsAPIService
+
+	FactCheckAPI *FactCheckAPIService
 
 	GEOAuditsAPI *GEOAuditsAPIService
 
@@ -133,6 +135,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.CollectionsTagsAPI = (*CollectionsTagsAPIService)(&c.common)
 	c.CompetitorsAPI = (*CompetitorsAPIService)(&c.common)
 	c.CustomReportsAPI = (*CustomReportsAPIService)(&c.common)
+	c.FactCheckAPI = (*FactCheckAPIService)(&c.common)
 	c.GEOAuditsAPI = (*GEOAuditsAPIService)(&c.common)
 	c.GEOWriterAPI = (*GEOWriterAPIService)(&c.common)
 	c.HealthAPI = (*HealthAPIService)(&c.common)
